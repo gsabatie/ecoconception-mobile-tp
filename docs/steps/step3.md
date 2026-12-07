@@ -27,11 +27,11 @@ FLOW=maestro/uf-relance.yaml tools/measure.sh android # app relancée, caches co
 
 ## Mesure attendue
 
-| Plateforme | Passage | Requêtes | Ko envoyés |
-|---|---|---:|---:|
-| Android | 1er passage (cache vide) | 32 | 17 424 |
-| Android | app relancée | 17 | 113 |
-| iOS | 1er passage (cache vide) | 29 | 13 965 |
-| iOS | app relancée | 17 | 113 |
+Médianes de `docs/mesures.md` (émulateur Pixel 8 API 36, simulateur iPhone 17 iOS 27.0, 7 décembre 2026).
 
-Au premier passage, rien ne change par rapport à l'étape 2 (l'écart de quelques vignettes vient du défilement). App relancée : aucune image ne repart, − 99 %. Les données JSON, elles, sont retéléchargées en entier dès que leurs 60 s de `max-age` sont écoulées : c'est l'objet de l'étape 4.
+| Plateforme | Requêtes | Ko envoyés | Étape précédente | App relancée (Ko) | Relancée, étape précédente |
+|---|---:|---:|---:|---:|---:|
+| Android | 32 | 17 424 | 38 · 24 356 | 1 266,5 | — |
+| iOS | 29 | 13 965 | 29 · 13 965 | 109,9 | — |
+
+Au premier passage, rien ne change par rapport à l'étape 2 (l'écart vient du nombre de vignettes chargées pendant le défilement). App relancée : les images viennent du disque, l'UF tombe à 110 Ko sur iOS. Les données JSON sont retéléchargées en entier dès que leurs 60 s de `max-age` sont écoulées : c'est l'objet de l'étape 4. Sur Android, Coil peut retélécharger une image pleine taille qu'il n'avait pas fini d'écrire sur disque quand l'app a été tuée.
