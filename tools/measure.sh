@@ -6,7 +6,8 @@
 #
 # Usage : tools/measure.sh <android|ios>
 # Variables : API (défaut http://localhost:3000), APP_ID (défaut fr.octo.ecotp),
-#             DEVICE (défaut : premier émulateur adb ou premier simulateur iPhone démarré)
+#             DEVICE (défaut : premier émulateur adb ou premier simulateur iPhone démarré),
+#             FLOW (défaut maestro/uf-liste-detail.yaml ; maestro/uf-relance.yaml garde les caches)
 set -euo pipefail
 
 PLATFORM=${1:-}
@@ -18,6 +19,7 @@ fi
 API=${API:-http://localhost:3000}
 APP_ID=${APP_ID:-fr.octo.ecotp}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
+FLOW=${FLOW:-maestro/uf-liste-detail.yaml}
 MAESTRO=$(command -v maestro || echo "$HOME/.maestro/bin/maestro")
 if [[ -z ${DEVICE:-} ]]; then
   if [[ $PLATFORM == android ]]; then
@@ -36,7 +38,7 @@ if ! curl -sf -X POST "$API/stats/reset" >/dev/null; then
   exit 1
 fi
 
-"$MAESTRO" --device "$DEVICE" test -e APP_ID="$APP_ID" "$ROOT/maestro/uf-liste-detail.yaml" >&2
+"$MAESTRO" --device "$DEVICE" test -e APP_ID="$APP_ID" "$ROOT/$FLOW" >&2
 # Laisse partir les requêtes encore en vol (analytics, images).
 sleep 3
 
