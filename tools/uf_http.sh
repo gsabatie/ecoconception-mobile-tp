@@ -34,14 +34,14 @@ show_list() {
   event list
   get_list
   for id in $(seq 1 "$VISIBLE"); do
-    get "/images/$(image_of "$id")"
+    get "/images/$(image_of "$id")?w=160&format=webp"   # étape 8 : vignette
   done
 }
 
 show_detail() {
   event detail
   get "/tasks/$1"
-  get "/images/$(image_of "$1")"
+  get "/images/$(image_of "$1")?w=1080&format=webp"     # étape 8 : image du détail
 }
 
 if ! curl -sf -X POST "$API/stats/reset" >/dev/null; then

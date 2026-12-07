@@ -2,7 +2,7 @@ import compression from 'compression';
 import express from 'express';
 import { pathToFileURL } from 'node:url';
 import { TASKS, findTask, findUser } from './data.js';
-import { ensureImages, originalImage } from './images.js';
+import { MAX_WIDTH, MIN_WIDTH, ensureImages, imageVariant } from './images.js';
 import { createStats } from './stats.js';
 
 export function createApp() {
@@ -84,10 +84,14 @@ export function createApp() {
     res.json(user);
   });
 
-  app.get('/images/:id', cacheFor(IMAGE_MAX_AGE), (req, res) => {
-    const image = originalImage(Number(req.params.id));
+  // Étape 8 : ?w=<px> (borné entre 64 et 2048) et ?format=webp ; sans paramètre, l'original.
+  app.get('/images/:id', cacheFor(IMAGE_MAX_AGE), async (req, res) => {
+    const requested = Number.parseInt(req.query.w, 10);
+    const width = Number.isInteger(requested) ? Math.min(Math.max(requested, MIN_WIDTH), MAX_WIDTH) : undefined;
+    const format = req.query.format === 'webp' ? 'webp' : 'jpeg';
+    const image = await imageVariant(Number(req.params.id), width, format);
     if (!image) return notFound(res);
-    res.type('jpeg').send(image);
+    res.type(format).send(image);
   });
 
   app.post('/analytics', (req, res) => {

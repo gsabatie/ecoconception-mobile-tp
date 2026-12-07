@@ -41,12 +41,14 @@ final class APIClient: Sendable {
         try await get(url("tasks/\(id)"))
     }
 
+    // Étape 8 : images à la taille d'affichage, en WebP (décodé nativement depuis iOS 14).
+    // Vignette 64 pt = 128 px en @2x, 192 px en @3x : 160 px ; détail pleine largeur ≈ 1080 px.
     func thumbnailURL(imageId: Int) -> URL {
-        url("images/\(imageId)")
+        url("images/\(imageId)", query: [URLQueryItem(name: "w", value: "160"), URLQueryItem(name: "format", value: "webp")])
     }
 
     func imageURL(imageId: Int) -> URL {
-        url("images/\(imageId)")
+        url("images/\(imageId)", query: [URLQueryItem(name: "w", value: "1080"), URLQueryItem(name: "format", value: "webp")])
     }
 
     func data(from url: URL) async throws -> Data {

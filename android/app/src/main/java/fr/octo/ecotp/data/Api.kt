@@ -28,7 +28,9 @@ class Api(private val client: HttpClient, private val baseUrl: String = BuildCon
         }
     }
 
-    fun thumbnailUrl(imageId: Int) = "$baseUrl/images/$imageId"
+    // Étape 8 : images à la taille d'affichage, en WebP.
+    // Vignette 64 dp ≈ 160 px à densité 2,5 ; détail pleine largeur ≈ 1080 px.
+    fun thumbnailUrl(imageId: Int) = "$baseUrl/images/$imageId?w=160&format=webp"
 
-    fun imageUrl(imageId: Int) = "$baseUrl/images/$imageId"
+    fun imageUrl(imageId: Int) = "$baseUrl/images/$imageId?w=1080&format=webp"
 }

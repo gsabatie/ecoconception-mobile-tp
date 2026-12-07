@@ -51,3 +51,22 @@ export function originalImage(id) {
   if (!originals.has(id)) originals.set(id, readFileSync(imagePath(id)));
   return originals.get(id);
 }
+
+// Étape 8 : variantes redimensionnées et converties à la demande, gardées en mémoire.
+export const MIN_WIDTH = 64;
+export const MAX_WIDTH = 2048;
+const variants = new Map();
+
+export async function imageVariant(id, width, format) {
+  const original = originalImage(id);
+  if (!original) return undefined;
+  if (width === undefined && format === 'jpeg') return original;
+  const key = `${id}-${width ?? 'original'}-${format}`;
+  if (!variants.has(key)) {
+    let pipeline = sharp(original);
+    if (width !== undefined) pipeline = pipeline.resize({ width, withoutEnlargement: true });
+    pipeline = format === 'webp' ? pipeline.webp({ quality: 75 }) : pipeline.jpeg({ quality: 80 });
+    variants.set(key, await pipeline.toBuffer());
+  }
+  return variants.get(key);
+}
