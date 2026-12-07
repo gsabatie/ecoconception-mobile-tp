@@ -57,11 +57,12 @@ final class APIClient: Sendable {
         return data
     }
 
-    func sendAnalytics(_ event: AnalyticsEvent) async throws {
-        var request = URLRequest(url: url("analytics"))
+    /// Étape 9 : les événements partent en un seul lot.
+    func sendAnalyticsBatch(_ events: [AnalyticsEvent]) async throws {
+        var request = URLRequest(url: url("analytics/batch"))
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try JSONEncoder().encode(event)
+        request.httpBody = try JSONEncoder().encode(events)
         let (_, response) = try await session.data(for: request)
         try check(response)
     }

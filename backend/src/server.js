@@ -98,6 +98,12 @@ export function createApp() {
     res.status(204).end();
   });
 
+  // Étape 9 : un lot d'événements en une seule requête, envoyé quand le téléphone est en Wi-Fi et en charge.
+  app.post('/analytics/batch', (req, res) => {
+    if (!Array.isArray(req.body)) return res.status(400).json({ error: 'expected_array' });
+    res.status(204).end();
+  });
+
   app.get('/stats', (req, res) => {
     res.json(stats.snapshot());
   });

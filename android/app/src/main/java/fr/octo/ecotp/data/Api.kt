@@ -21,10 +21,11 @@ class Api(private val client: HttpClient, private val baseUrl: String = BuildCon
 
     suspend fun task(id: Int): Task = client.get("$baseUrl/tasks/$id").body()
 
-    suspend fun sendAnalytics(event: AnalyticsEvent) {
-        client.post("$baseUrl/analytics") {
+    // Étape 9 : les événements partent en un seul lot.
+    suspend fun sendAnalyticsBatch(events: List<AnalyticsEvent>) {
+        client.post("$baseUrl/analytics/batch") {
             contentType(ContentType.Application.Json)
-            setBody(event)
+            setBody(events)
         }
     }
 

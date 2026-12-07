@@ -15,7 +15,7 @@ CURL_OPTS=(-s -o /dev/null --compressed)
 image_of() { echo $(( ($1 - 1) % 30 + 1 )); }
 
 get() { curl "${CURL_OPTS[@]}" "$API$1"; }
-event() { curl "${CURL_OPTS[@]}" -X POST -H 'Content-Type: application/json' -d "{\"event\":\"screen_view\",\"screen\":\"$1\"}" "$API/analytics"; }
+# Étape 9 : plus d'appel analytics pendant l'UF, les événements partent plus tard en un lot.
 
 # Étape 4 : la liste est revalidée avec son ETag (If-None-Match), comme le font les caches HTTP des apps.
 # Étape 5 : la liste vient du BFF, nom de l'auteur inclus (plus d'appel /users).
@@ -31,7 +31,6 @@ get_list() {
 }
 
 show_list() {
-  event list
   get_list
   for id in $(seq 1 "$VISIBLE"); do
     get "/images/$(image_of "$id")?w=160&format=webp"   # étape 8 : vignette
@@ -39,7 +38,6 @@ show_list() {
 }
 
 show_detail() {
-  event detail
   get "/tasks/$1"
   get "/images/$(image_of "$1")?w=1080&format=webp"     # étape 8 : image du détail
 }

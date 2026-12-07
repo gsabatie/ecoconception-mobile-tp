@@ -28,6 +28,11 @@ targets:
         API_BASE_URL: http://localhost:3000
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
+        # Étape 9 : envoi des analytics en BGProcessingTask
+        BGTaskSchedulerPermittedIdentifiers:
+          - fr.octo.ecotp.analytics
+        UIBackgroundModes:
+          - processing
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: fr.octo.ecotp

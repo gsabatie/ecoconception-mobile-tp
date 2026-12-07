@@ -57,7 +57,7 @@ class AppGraph(context: Context) {
         .build()
 
     val api = Api(http)
-    val analytics = Analytics(api)
+    val analytics = Analytics(context)
 }
 
 /** Intercepteur Coil : compte chaque image demandée par l'app, avant les caches de Coil. */

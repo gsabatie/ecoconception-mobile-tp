@@ -11,6 +11,8 @@ struct EcoTPApp: App {
         _counter = StateObject(wrappedValue: counter)
         api = APIClient(counter: counter)
         analytics = Analytics(api: api)
+        // Étape 9 : la tâche d'envoi des analytics doit être enregistrée avant la fin du lancement.
+        analytics.registerBackgroundTask()
     }
 
     var body: some Scene {
