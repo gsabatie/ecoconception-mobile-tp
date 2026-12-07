@@ -1,0 +1,51 @@
+# Démo 1 · modèle mistral-small3.2 · 2026-12-07 17:45
+
+```yaml
+appId: ${APP_ID}
+clearState: true
+
+- launchApp:
+    clearState: true
+
+- assertVisible:
+    id: task-list
+
+- scrollUntilVisible:
+    id: task-cell-10
+    scrollElement: task-list
+
+- scrollUntilVisible:
+    id: task-cell-3
+    scrollElement: task-list
+
+- tapOn:
+    id: task-cell-3
+
+- assertVisible:
+    id: task-detail
+
+- runFlow:
+    when:
+      platform: android
+    flow:
+      - pressBack
+
+- runFlow:
+    when:
+      platform: ios
+    flow:
+      - tapOn:
+          id: Tâches
+
+- assertVisible:
+    id: task-list
+```
+
+total duration:       2m21.369725167s
+load duration:        39.949662959s
+prompt eval count:    836 token(s)
+prompt eval duration: 42.390392s
+prompt eval rate:     19.72 tokens/s
+eval count:           157 token(s)
+eval duration:        58.702688s
+eval rate:            2.67 tokens/s

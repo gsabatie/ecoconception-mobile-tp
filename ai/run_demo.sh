@@ -49,15 +49,25 @@ if ! ollama run --help 2>&1 | grep -q -- '--think'; then
   THINK=()
 fi
 
+# Ollama affiche un spinner (séquences ANSI et caractères braille) sur stderr : on le retire de la sortie.
+strip_spinner() {
+  python3 -u -c '
+import re, sys
+ansi = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|[\u2800-\u28ff] ?")
+for line in sys.stdin:
+    print(ansi.sub("", line), end="", flush=True)
+'
+}
+
 {
   echo "# Démo $N · modèle $MODEL · $(date '+%Y-%m-%d %H:%M')"
   echo
   if [[ ${#THINK[@]} -eq 0 ]]; then
-    { echo "/no_think"; prompt; } | ollama run "$MODEL" --verbose 2>&1
+    { echo "/no_think"; prompt; } | ollama run "$MODEL" --nowordwrap --verbose 2>&1
   else
-    prompt | ollama run "$MODEL" "${THINK[@]}" --verbose 2>&1
+    prompt | ollama run "$MODEL" "${THINK[@]}" --nowordwrap --verbose 2>&1
   fi
-} | tee "$OUT"
+} | strip_spinner | tee "$OUT"
 
 echo >&2
 echo "Sortie enregistrée dans ${OUT#"$ROOT"/}" >&2

@@ -1,0 +1,33 @@
+# Démo 2 · modèle mistral-small3.2 · 2026-12-07 17:48
+
+Voici les 3 leviers d'éco-conception les plus rentables pour cette
+application :
+
+1. **Éviter les requêtes en double** (Serveur) :
+   - Problème : 16 requêtes en double (images et utilisateurs)
+   - Gain : 47 requêtes → 31 requêtes (-34%)
+   - Économies : ~10 Ko par requête évitée → ~310 Ko
+
+2. **Optimiser les images** (Serveur) :
+   - Problème : 3 requêtes pour l'image 3 (1528,7 Ko) et 2 pour l'image 1
+(1160 Ko)
+   - Gain : Compression ou redimensionnement possible
+   - Économies : 1528,7 Ko → ~500 Ko (30-40% de compression)
+
+3. **Activer la compression** (Serveur) :
+   - Problème : 0% de compression actuellement
+   - Gain : Compression Gzip/Brotli sur toutes les réponses
+   - Économies : 26373,2 Ko → ~15-20% → ~5000 Ko
+
+Priorité : 1 (requêtes) > 2 (images) > 3 (compression). Les gains sont
+immédiats et significatifs, surtout pour les requêtes en double.
+
+total duration:       2m56.260560084s
+load duration:        188.410084ms
+prompt eval count:    1577 token(s)
+prompt eval cached:   506 token(s)
+prompt eval duration: 56.473212s
+prompt eval rate:     18.96 tokens/s
+eval count:           307 token(s)
+eval duration:        1m58.999875s
+eval rate:            2.58 tokens/s
