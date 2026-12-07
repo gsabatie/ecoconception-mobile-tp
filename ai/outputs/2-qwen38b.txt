@@ -1,0 +1,33 @@
+# Démo 2 · modèle qwen3:8b · 2026-12-07 17:42
+
+**1. Optimiser les requêtes multiples pour l'image 3 (serveur)** :  
+L'image 3 est chargée 3 fois, soit 1528,7 Ko × 3 = 4586,1 Ko. En
+supprimant les doublons via le cache ou en utilisant des headers `ETag` et 
+`If-None-Match`, on pourrait réduire les transferts de 4586,1 Ko et
+éliminer 2 requêtes. **Gain : 4586,1 Ko, -2 requêtes**.
+
+**2. Réduire les requêtes redondantes pour la liste des tâches (serveur)** 
+:  
+La requête `/tasks` est faite 2 fois. Si on stocke les données côté
+serveur ou utilise un cache, on peut éviter une requête. **Gain : 2
+requêtes, 2 × (taille de la réponse de /tasks)**. La taille de la réponse
+est estimée à (26373,2 - 3 × 1528,7 - 2 × 1160)/45 ≈ 416,6 Ko. **Gain :
+833,2 Ko, -2 requêtes**.
+
+**3. Compresser les réponses (serveur)** :  
+Aucune compression n’est utilisée. Si on active la compression (ex. Gzip), 
+on peut réduire la taille globale de 0,1 % (26364,9 × 0,001 = 26,36 Ko).
+**Gain : 26,36 Ko, 0 requête**.
+
+**Conclusion** : Les 3 leviers les plus rentables sont : 1) optimiser
+l'image 3, 2) réduire les requêtes /tasks, 3) compresser les réponses.
+
+total duration:       1m7.475737625s
+load duration:        1.99775ms
+prompt eval count:    1101 token(s)
+prompt eval cached:   3 token(s)
+prompt eval duration: 15.630175s
+prompt eval rate:     70.25 tokens/s
+eval count:           413 token(s)
+eval duration:        51.77916s
+eval rate:            7.98 tokens/s
