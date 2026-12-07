@@ -6,6 +6,7 @@ on:
       - main
       - "step*"
   pull_request:
+  workflow_dispatch:
 
 jobs:
   backend:
