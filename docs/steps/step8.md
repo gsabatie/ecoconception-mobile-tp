@@ -26,9 +26,11 @@ tools/measure.sh android   # ou ios
 
 ## Mesure attendue
 
-| Plateforme | Requêtes | Ko envoyés | dont images | Étape 7 |
-|---|---:|---:|---:|---:|
-| Android | 20 | 23 | 20 | 25 · 21 932 |
-| iOS | 19 | 22 | 19 | 18 · 13 856 |
+Médianes de `docs/mesures.md` (émulateur Pixel 8 API 36, simulateur iPhone 17 iOS 27.0, 7 décembre 2026).
 
-Une vignette passe de 1 155 Ko (JPEG 2400×1600) à 0,3 Ko (WebP 160 px), l'image du détail à 12 Ko (WebP 1080 px). L'UF tombe sous 25 Ko : − 99,9 % par rapport à l'étape 0. Ces images de TP sont des dégradés, très compressibles ; sur des photos réelles, comptez plutôt 5 à 15 Ko par vignette et 80 à 200 Ko pour une image pleine largeur.
+| Plateforme | Requêtes | Ko envoyés | Étape précédente | App relancée (Ko) | Relancée, étape précédente |
+|---|---:|---:|---:|---:|---:|
+| Android | 23 | 23,8 | 21 · 17 315 | 0,8 | 1 156,2 |
+| iOS | 19 | 21,7 | 18 · 13 856 | 0,8 | 0,8 |
+
+Une vignette passe de 1 155 Ko (JPEG 2400×1600) à 0,3 Ko (WebP 160 px), l'image du détail à 12 Ko (WebP 1080 px). L'UF tombe à 23,8 Ko sur Android et 21,7 Ko sur iOS : − 99,93 % et − 99,93 % par rapport à l'étape 0. Les images du TP sont des dégradés très compressibles : sur de vraies photos, mesurez vos propres variantes.
