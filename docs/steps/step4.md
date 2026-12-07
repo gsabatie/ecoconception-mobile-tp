@@ -29,11 +29,11 @@ FLOW=maestro/uf-relance.yaml tools/measure.sh android  # app relancée
 
 ## Mesure attendue
 
-| Plateforme | Passage | Requêtes | Ko envoyés | Réponses 304 |
-|---|---|---:|---:|---:|
-| Android | 1er passage (cache vide) | 33 | 17 426 | 1 |
-| Android | app relancée | 19 | 1 159 | 15 |
-| iOS | 1er passage (cache vide) | 30 | 13 966 | 1 |
-| iOS | app relancée | 18 | 3 | 15 |
+Médianes de `docs/mesures.md` (émulateur Pixel 8 API 36, simulateur iPhone 17 iOS 27.0, 7 décembre 2026).
 
-Premier passage : le retour sur la liste coûte une `304` de 0,3 Ko au lieu d'un cache aveugle, la liste est donc toujours fraîche. App relancée : les données expirées sont revalidées (`/tasks`, `/tasks/:id` et les `/users/:id` reviennent en 304) : 113 Ko à l'étape 3, 3 Ko ici sur iOS. Sur Android, une image pleine taille est retéléchargée (1,1 Mo) : Coil ne l'avait pas encore écrite sur disque quand l'app a été tuée.
+| Plateforme | Requêtes | Ko envoyés | Étape précédente | App relancée (Ko) | Relancée, étape précédente |
+|---|---:|---:|---:|---:|---:|
+| Android | 35 | 18 581 | 32 · 17 424 | 0,8 | 1 266,5 |
+| iOS | 30 | 13 966 | 29 · 13 965 | 3,4 | 109,9 |
+
+Premier passage : le retour sur la liste coûte une `304` de quelques centaines d'octets au lieu d'un cache aveugle : la liste est toujours fraîche. App relancée : les données expirées sont revalidées (15 réponses `304` sur iOS) et l'UF passe de 110 Ko à 3,4 Ko sur iOS.

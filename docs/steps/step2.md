@@ -28,9 +28,11 @@ tools/measure.sh android   # ou ios
 
 ## Mesure attendue
 
-| Plateforme | Requêtes | Ko envoyés | Étape 1 |
-|---|---:|---:|---:|
-| Android | 39 | 25 511 | 34 · 20 129 |
-| iOS | 30 | 15 119 | 30 · 15 513 |
+Médianes de `docs/mesures.md` (émulateur Pixel 8 API 36, simulateur iPhone 17 iOS 27.0, 7 décembre 2026).
 
-`GET /tasks` passe de 499 Ko à 107 Ko (− 78 %) et `GET /tasks/:id` de 4,4 Ko à 1,6 Ko. Le total bouge peu : les images JPEG, déjà compressées, font 99 % des octets. Sur Android, l'écart avec l'étape 1 vient du nombre de vignettes chargées pendant le défilement (22 contre 17), pas de la compression.
+| Plateforme | Requêtes | Ko envoyés | Étape précédente |
+|---|---:|---:|---:|
+| Android | 38 | 24 356 | 38 · 24 750 |
+| iOS | 29 | 13 965 | 29 · 14 359 |
+
+`GET /tasks` passe de 499 Ko à 107 Ko et `GET /tasks/:id` de 4,4 Ko à 1,6 Ko. Le total bouge peu : les images JPEG, déjà compressées, font l'essentiel des octets.
