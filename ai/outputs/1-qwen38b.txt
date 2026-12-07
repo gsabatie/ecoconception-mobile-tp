@@ -1,0 +1,54 @@
+# Démo 1 · modèle qwen3:8b · 2026-12-07 17:41
+
+```yaml
+flow:
+  name: "Consultation de la liste des tâches et détail de la 3e tâche"
+  description: "UF : Consulter la liste des tâches puis le détail de la
+troisième tâche"
+  variables:
+    APP_ID: "fr.octo.ecotp"
+  steps:
+    - launchApp:
+        appId: ${APP_ID}
+        clearState: true
+      when: always
+    - extendedWaitUntil:
+        id: task-list
+        timeout: 10000
+      when: always
+    - scrollUntilVisible:
+        id: task-cell-10
+      when: always
+    - tapOn:
+        id: task-cell-3
+      when: always
+    - extendedWaitUntil:
+        id: task-detail
+        timeout: 10000
+      when: always
+    - runFlow:
+        flow: "Retour à la liste"
+        when:
+          platform: android
+          action: "retour"
+      when: platform: android
+    - runFlow:
+        flow: "Retour à la liste"
+        when:
+          platform: ios
+          action: "tâches"
+      when: platform: ios
+    - extendedWaitUntil:
+        id: task-list
+        timeout: 10000
+      when: always
+```
+
+total duration:       47.539342041s
+load duration:        6.964566166s
+prompt eval count:    378 token(s)
+prompt eval duration: 5.303042s
+prompt eval rate:     71.28 tokens/s
+eval count:           293 token(s)
+eval duration:        35.252686s
+eval rate:            8.31 tokens/s

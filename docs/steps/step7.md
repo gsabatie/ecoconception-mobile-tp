@@ -25,9 +25,11 @@ tools/measure.sh android   # ou ios
 
 ## Mesure attendue
 
-| Plateforme | Requêtes | Ko envoyés | dont `/bff/task-list` | Étape 6 |
-|---|---:|---:|---:|---:|
-| Android | 25 | 21 932 | 1,2 | 24 · 20 779 (2,2 Ko de liste) |
-| iOS | 18 | 13 856 | 1,2 | 18 · 13 857 (2,2 Ko de liste) |
+Médianes de `docs/mesures.md` (émulateur Pixel 8 API 36, simulateur iPhone 17 iOS 27.0, 7 décembre 2026).
 
-La liste passe de 2,2 Ko à 1,2 Ko : 20 tâches au lieu de 120. Après l'étape 6, le gain est faible ici parce que la liste est déjà légère ; sur une vraie liste (historique, flux), la pagination est ce qui borne le poids de l'écran quelle que soit la taille des données. Les totaux varient avec le nombre de vignettes chargées pendant le défilement.
+| Plateforme | Requêtes | Ko envoyés | Étape précédente | App relancée (Ko) | Relancée, étape précédente |
+|---|---:|---:|---:|---:|---:|
+| Android | 21 | 17 315 | 22 · 18 472 | 1 156,2 | 0,8 |
+| iOS | 18 | 13 856 | 18 · 13 857 | 0,8 | 0,8 |
+
+La liste passe de 2,2 Ko à 1,2 Ko : 20 tâches au lieu de 120. Après l'étape 6, le gain est faible parce que la liste est déjà légère ; sur une vraie liste (historique, flux), la pagination est ce qui borne le poids de l'écran quelle que soit la taille des données.
