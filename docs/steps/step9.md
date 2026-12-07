@@ -30,9 +30,11 @@ Sur iOS, les événements en attente sont dans `Library/Application Support/anal
 
 ## Mesure attendue
 
-| Plateforme | Requêtes | Ko envoyés | `POST /analytics` | Étape 8 |
-|---|---:|---:|---:|---:|
-| Android | 19 | 22,9 | 0 | 20 · 22,9 (2 `POST /analytics`) |
-| iOS | 16 | 21,3 | 0 | 19 · 21,7 (3 `POST /analytics`) |
+Médianes de `docs/mesures.md` (émulateur Pixel 8 API 36, simulateur iPhone 17 iOS 27.0, 7 décembre 2026).
 
-Plus aucun appel analytics pendant l'UF. Les 6 événements de deux passages sont partis en **une** requête `POST /analytics/batch` de 134 octets quand le job a été lancé (vérifié sur l'émulateur Android). Le gain en octets est faible ; le gain est en réveils de la radio, qui ne se mesurent pas en Ko mais en batterie (Power Profiler d'Android Studio, Power Profiler d'Instruments).
+| Plateforme | Requêtes | Ko envoyés | Étape précédente | App relancée (Ko) | Relancée, étape précédente |
+|---|---:|---:|---:|---:|---:|
+| Android | 20 | 23,4 | 23 · 23,8 | 0,4 | 0,8 |
+| iOS | 16 | 21,3 | 19 · 21,7 | 0,4 | 0,8 |
+
+Plus aucun `POST /analytics` pendant l'UF (3 à l'étape 8). Les 6 événements de deux passages partent en **une** requête `POST /analytics/batch` de 134 octets quand le job est lancé (vérifié sur l'émulateur Android). Le gain en octets est faible ; il est en réveils de la radio, qui se mesurent en batterie (Power Profiler d'Android Studio, Power Profiler d'Instruments), pas en Ko.
