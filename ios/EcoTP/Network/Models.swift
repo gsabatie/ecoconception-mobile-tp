@@ -10,16 +10,13 @@ struct TaskItem: Codable, Identifiable, Sendable {
     let createdAt: String
 }
 
-/// Étape 5 : élément de liste renvoyé par le BFF, avec le nom de l'auteur.
+/// Étape 5 : élément de liste renvoyé par le BFF. Étape 6 : seulement les champs affichés.
 struct TaskListItem: Codable, Identifiable, Sendable {
     let id: Int
     let title: String
     let status: String
-    let authorId: Int
     let authorName: String
-    let description: String
     let imageId: Int
-    let createdAt: String
 }
 
 struct AnalyticsEvent: Codable, Sendable {
