@@ -24,11 +24,11 @@ Mesurer l'UF « liste puis détail » sur l'app naïve, avant toute optimisation
 
 ## Mesure attendue
 
-Mesures de référence (émulateur Pixel 8 API 36, simulateur iPhone 17 iOS 27.0, backend local, 7 décembre 2026) :
+Médianes de `docs/mesures.md` (émulateur Pixel 8 API 36, simulateur iPhone 17 iOS 27.0, 7 décembre 2026).
 
 | Plateforme | Requêtes | Ko envoyés par le serveur |
 |---|---:|---:|
-| Android | 66 | 36 796 |
-| iOS | 59 | 32 182 |
+| Android | 64 | 34 485 |
+| iOS | 57 | 31 026 |
 
 Les images représentent 97 % des octets. Le nombre exact de cellules affichées (et donc d'images et d'appels `/users`) varie de quelques unités d'une exécution à l'autre selon le défilement.
