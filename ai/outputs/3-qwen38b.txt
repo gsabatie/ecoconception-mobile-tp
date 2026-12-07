@@ -1,0 +1,57 @@
+# Démo 3 · modèle qwen3:8b · 2026-12-07 17:43
+
+1. **Étape 0 : la liste complète est rechargée à chaque affichage de
+l'écran**  
+   - Fichier : `ListScreen.kt` (Android) et `TaskListView.swift` (iOS)  
+   - Coûteux : réseau (recharge de données à chaque affichage), batterie,
+CPU  
+   - Correction : stocker les données en cache ou utiliser un state
+persistant pour éviter la rechargement inutile.
+
+2. **Étape 0 : un appel /users par cellule affichée (N+1)**  
+   - Fichier : `TaskRow.kt` (Android) et `TaskRow.swift` (iOS)  
+   - Coûteux : réseau (N+1 requêtes), batterie, CPU  
+   - Correction : charger les utilisateurs en un seul appel avec une
+requête JOIN ou utiliser un cache.
+
+3. **Étape 0 : pas de Cache OkHttp**  
+   - Fichier : `AppGraph.kt`  
+   - Coûteux : réseau (redondance des requêtes), CPU  
+   - Correction : activer le cache HTTP pour réduire les appels réseau.
+
+4. **Étape 0 : aucun cache HTTP**  
+   - Fichier : `APIClient.swift`  
+   - Coûteux : réseau (redondance des requêtes), CPU  
+   - Correction : activer le cache HTTP pour réduire les appels réseau.
+
+5. **Étape 0 : caches mémoire et disque de Coil désactivés**  
+   - Fichier : `AppGraph.kt`  
+   - Coûteux : réseau (redondance des requêtes), CPU  
+   - Correction : activer les caches mémoire et disque de Coil pour
+réduire les appels réseau.
+
+6. **Étape 0 : pas de cache Ktor**  
+   - Fichier : `AppGraph.kt`  
+   - Coûteux : réseau (redondance des requêtes), CPU  
+   - Correction : activer le cache Ktor pour réduire les appels réseau.
+
+7. **Étape 0 : utilisation d’un `LaunchedEffect` sans dépendance**  
+   - Fichier : `ListScreen.kt`  
+   - Coûteux : CPU (redondance des calculs), batterie  
+   - Correction : ajouter une dépendance pour éviter le recalcul inutile.
+
+8. **Étape 0 : utilisation de `task(id: Int)` sans gestion d'erreur**  
+   - Fichier : `TaskRow.swift`  
+   - Coûteux : réseau (failles non gérées), batterie, CPU  
+   - Correction : gérer les erreurs de manière asynchrone et afficher un
+message d'erreur.
+
+total duration:       1m58.815458916s
+load duration:        2.08825ms
+prompt eval count:    2588 token(s)
+prompt eval cached:   3 token(s)
+prompt eval duration: 37.955876s
+prompt eval rate:     68.11 tokens/s
+eval count:           606 token(s)
+eval duration:        1m20.731906s
+eval rate:            7.51 tokens/s

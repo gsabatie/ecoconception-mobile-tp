@@ -25,9 +25,11 @@ tools/measure.sh android   # ou ios
 
 ## Mesure attendue
 
-| Plateforme | Requêtes | Ko envoyés | dont `/bff/task-list` | Étape 5 |
-|---|---:|---:|---:|---:|
-| Android | 24 | 20 779 | 2,2 | 21 · 17 423 (109 Ko de liste) |
-| iOS | 18 | 13 857 | 2,2 | 18 · 13 964 (109 Ko de liste) |
+Médianes de `docs/mesures.md` (émulateur Pixel 8 API 36, simulateur iPhone 17 iOS 27.0, 7 décembre 2026).
 
-La liste passe de 109 Ko à 2,2 Ko (− 98 %) : c'était la description de 4 Ko × 120 tâches, compressée. Le total reste dominé par les vignettes pleine taille (étape 8). Sur Android, l'écart de total avec l'étape 5 vient de 3 vignettes de plus chargées pendant le défilement.
+| Plateforme | Requêtes | Ko envoyés | Étape précédente | App relancée (Ko) | Relancée, étape précédente |
+|---|---:|---:|---:|---:|---:|
+| Android | 22 | 18 472 | 21 · 17 423 | 0,8 | 0,8 |
+| iOS | 18 | 13 857 | 18 · 13 964 | 0,8 | 1,0 |
+
+La liste passe de 109 Ko à 2,2 Ko : c'était la description de 4 Ko de chacune des 120 tâches, compressée. Le total reste dominé par les vignettes pleine taille (étape 8).

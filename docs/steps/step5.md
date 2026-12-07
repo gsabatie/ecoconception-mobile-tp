@@ -24,11 +24,11 @@ tools/measure.sh android   # ou ios : plus aucune ligne GET /users/:id
 
 ## Mesure attendue
 
-| Plateforme | Passage | Requêtes | Ko envoyés | Étape 4 |
-|---|---|---:|---:|---:|
-| Android | 1er passage | 21 | 17 423 | 33 · 17 426 |
-| Android | app relancée | 6 | 1 | 19 · 1 159 |
-| iOS | 1er passage | 18 | 13 964 | 30 · 13 966 |
-| iOS | app relancée | 6 | 1 | 18 · 3 |
+Médianes de `docs/mesures.md` (émulateur Pixel 8 API 36, simulateur iPhone 17 iOS 27.0, 7 décembre 2026).
 
-Les 12 appels `GET /users/:id` disparaissent : − 36 % de requêtes sur Android, − 40 % sur iOS, chacune réveillant la radio. Les octets bougent peu (les noms ne pesaient que 4 Ko) : le gain du BFF est d'abord en nombre d'appels. Le BFF renvoie encore la description de chaque tâche, inutile dans la liste : c'est l'étape 6.
+| Plateforme | Requêtes | Ko envoyés | Étape précédente | App relancée (Ko) | Relancée, étape précédente |
+|---|---:|---:|---:|---:|---:|
+| Android | 21 | 17 423 | 35 · 18 581 | 0,8 | 0,8 |
+| iOS | 18 | 13 964 | 30 · 13 966 | 1,0 | 3,4 |
+
+Les appels `GET /users/:id` disparaissent : − 40 % de requêtes sur Android, − 40 % sur iOS, chacune réveillant la radio. Les octets bougent peu (les noms ne pesaient que quelques Ko) : le gain du BFF est d'abord en nombre d'appels. Le BFF renvoie encore la description de chaque tâche, inutile dans la liste : c'est l'étape 6.
