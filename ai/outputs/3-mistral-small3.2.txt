@@ -1,0 +1,79 @@
+# Démo 3 · modèle mistral-small3.2 · 2026-12-07 17:51
+
+Voici une liste des problèmes de sobriété réseau et matériel identifiés
+dans le code, classés par ordre d'impact :
+
+1. **Problème : Rechargement complet de la liste à chaque affichage de
+l'écran (Android)**
+   - **Fichier/Ligne** :
+`android/app/src/main/java/fr/octo/ecotp/ui/ListScreen.kt` (ligne 30)
+   - **Pourquoi coûteux** : Consommation inutile de réseau et de CPU à
+chaque apparition de l'écran.
+   - **Correction** : Implémenter un mécanisme de rafraîchissement différé 
+ou par pull-to-refresh.
+
+2. **Problème : Appels réseau individuels pour chaque auteur (N+1)
+(Android)**
+   - **Fichier/Ligne** :
+`android/app/src/main/java/fr/octo/ecotp/ui/ListScreen.kt` (ligne 60)
+   - **Pourquoi coûteux** : Multiples requêtes réseau pour chaque cellule
+de la liste, augmentant la consommation réseau et batterie.
+   - **Correction** : Pré-charger les auteurs avec la liste des tâches ou
+utiliser un cache local.
+
+3. **Problème : Désactivation des caches mémoire et disque pour les images 
+(Android)**
+   - **Fichier/Ligne** :
+`android/app/src/main/java/fr/octo/ecotp/data/AppGraph.kt` (lignes 25-28)
+   - **Pourquoi coûteux** : Chaque image est rechargée depuis le réseau,
+augmentant la consommation réseau et batterie.
+   - **Correction** : Activer les caches mémoire et disque pour Coil avec
+des politiques de cache appropriées.
+
+4. **Problème : Rechargement complet de la liste à chaque affichage de
+l'écran (iOS)**
+   - **Fichier/Ligne** : `ios/EcoTP/Views/TaskListView.swift` (ligne 25)
+   - **Pourquoi coûteux** : Consommation inutile de réseau et de CPU à
+chaque apparition de l'écran.
+   - **Correction** : Implémenter un mécanisme de rafraîchissement différé 
+ou par pull-to-refresh.
+
+5. **Problème : Appels réseau individuels pour chaque auteur (N+1) (iOS)**
+   - **Fichier/Ligne** : `ios/EcoTP/Views/TaskListView.swift` (ligne 50)
+   - **Pourquoi coûteux** : Multiples requêtes réseau pour chaque cellule
+de la liste, augmentant la consommation réseau et batterie.
+   - **Correction** : Pré-charger les auteurs avec la liste des tâches ou
+utiliser un cache local.
+
+6. **Problème : Désactivation du cache HTTP (iOS)**
+   - **Fichier/Ligne** : `ios/EcoTP/Network/APIClient.swift` (ligne 15)
+   - **Pourquoi coûteux** : Chaque requête est effectuée sans utiliser le
+cache local, augmentant la consommation réseau et batterie.
+   - **Correction** : Configurer un cache HTTP approprié dans
+`URLSessionConfiguration`.
+
+7. **Problème : Utilisation de `reloadIgnoringLocalCacheData` pour toutes
+les requêtes (iOS)**
+   - **Fichier/Ligne** : `ios/EcoTP/Network/APIClient.swift` (ligne 16)
+   - **Pourquoi coûteux** : Ignore systématiquement le cache local,
+augmentant la consommation réseau et batterie.
+   - **Correction** : Utiliser des politiques de cache plus adaptées en
+fonction des besoins.
+
+8. **Problème : Pas de partage de session réseau entre les composants
+(iOS)**
+   - **Fichier/Ligne** : `ios/EcoTP/Network/APIClient.swift` (ligne 12)
+   - **Pourquoi coûteux** : Création de nouvelles sessions réseau pour
+chaque requête, augmentant la consommation CPU et mémoire.
+   - **Correction** : Utiliser une session partagée pour toutes les
+requêtes réseau.
+
+total duration:       8m5.549063833s
+load duration:        24.008291ms
+prompt eval count:    3198 token(s)
+prompt eval cached:   506 token(s)
+prompt eval duration: 2m20.402833s
+prompt eval rate:     19.17 tokens/s
+eval count:           869 token(s)
+eval duration:        5m44.527454s
+eval rate:            2.52 tokens/s
