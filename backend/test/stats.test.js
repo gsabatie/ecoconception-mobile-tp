@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import { request } from 'node:http';
+import { after, before, test } from 'node:test';
+import { createApp } from '../src/server.js';
+
+process.env.NODE_ENV = 'test';
+
+let server;
+let port;
+
+before(async () => {
+  server = createApp().listen(0);
+  await new Promise((resolve) => server.once('listening', resolve));
+  port = server.address().port;
+});
+
+after(() => server.close());
+
+// Requête HTTP brute : le corps est renvoyé tel que reçu (sans décompression).
+function call(method, path, headers = {}) {
+  return new Promise((resolve, reject) => {
+    const req = request({ port, method, path, headers }, (res) => {
+      const chunks = [];
+      res.on('data', (chunk) => chunks.push(chunk));
+      res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks) }));
+    });
+    req.on('error', reject);
+    req.end();
+  });
+}
+
+async function stats() {
+  return JSON.parse((await call('GET', '/stats')).body);
+}
+
+test('GET /tasks compte au moins les octets du corps reçu', async () => {
+  await call('POST', '/stats/reset');
+  const response = await call('GET', '/tasks', { 'Accept-Encoding': 'identity' });
+  assert.equal(response.status, 200);
+  const after = await stats();
+  assert.equal(after.requests, 1);
+  assert.ok(after.bytesSent >= response.body.length, `${after.bytesSent} < ${response.body.length}`);
+  assert.equal(after.byRoute['GET /tasks'].requests, 1);
+});
+
+test('les routes /stats ne sont pas comptées', async () => {
+  await call('POST', '/stats/reset');
+  await stats();
+  await stats();
+  assert.equal((await stats()).requests, 0);
+});
+
+test('un id inconnu renvoie une 404 JSON', async () => {
+  const response = await call('GET', '/tasks/9999');
+  assert.equal(response.status, 404);
+  assert.deepEqual(JSON.parse(response.body), { error: 'not_found' });
+});

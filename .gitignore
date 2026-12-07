@@ -1,16 +1,25 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
 .DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
-local.properties
-/api/node_modules/
+.idea/
+*.iml
+
+# Backend
+backend/node_modules/
+backend/images/
+
+# Android
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+android/captures/
+
+# iOS
+ios/build/
+ios/DerivedData/
+ios/EcoTP.xcodeproj/xcuserdata/
+ios/EcoTP.xcodeproj/project.xcworkspace/xcuserdata/
+
+# Rapports Maestro
+.maestro/
+maestro/report/

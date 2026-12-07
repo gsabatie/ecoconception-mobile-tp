@@ -1,0 +1,446 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		090490CBAB6E042614A66081 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17B33E4B4A1F0DC96A8B4379 /* Components.swift */; };
+		14FE43AFFF7595BEA0E27D87 /* TaskListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13F8C51F368A9C50E58EE8A5 /* TaskListView.swift */; };
+		22847F19F0CC0AD3DFC2F2E4 /* TaskDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E92AD6772F39CD764511EDE4 /* TaskDetailView.swift */; };
+		7E4E7DCF91D54D8366E2C77F /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = E142800D04EB5D52BAF2F08F /* Models.swift */; };
+		898D7F3AE07FF018BCBAE375 /* Analytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DDA81A31A708DF372794465 /* Analytics.swift */; };
+		92B64BDD5006641F80417828 /* EcoTPApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DB8AE1A462F8B82CF8FB37B /* EcoTPApp.swift */; };
+		982D80A8FA79EBACA18C9D30 /* UfListeDetailUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9F0C0630C66C6830E76D245 /* UfListeDetailUITests.swift */; };
+		CDC21DD89D462285303C5DB5 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 272D0872436A85047F9CABFB /* APIClient.swift */; };
+		E18A192DC3AD8DEE5C7DF4BE /* NetworkCounter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71F3D841DC1876586AD764F7 /* NetworkCounter.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E80FAF1584DA09360C63C667 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 033209009662D7EF51706E0A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4C63C0C551E62B71DF6574F3;
+			remoteInfo = EcoTP;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		13F8C51F368A9C50E58EE8A5 /* TaskListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskListView.swift; sourceTree = "<group>"; };
+		17B33E4B4A1F0DC96A8B4379 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		272D0872436A85047F9CABFB /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		378F8871064CBED2E351A000 /* EcoTPUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = EcoTPUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3DDA81A31A708DF372794465 /* Analytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analytics.swift; sourceTree = "<group>"; };
+		4DB8AE1A462F8B82CF8FB37B /* EcoTPApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EcoTPApp.swift; sourceTree = "<group>"; };
+		69FFBF71F3ADECA5D3EC94EC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		71F3D841DC1876586AD764F7 /* NetworkCounter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkCounter.swift; sourceTree = "<group>"; };
+		AAB872BA62A09F2E96439293 /* EcoTP.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = EcoTP.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E142800D04EB5D52BAF2F08F /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		E92AD6772F39CD764511EDE4 /* TaskDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskDetailView.swift; sourceTree = "<group>"; };
+		F9F0C0630C66C6830E76D245 /* UfListeDetailUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UfListeDetailUITests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		257F62AAAAA0218B9EBCCDDF /* EcoTPUITests */ = {
+			isa = PBXGroup;
+			children = (
+				F9F0C0630C66C6830E76D245 /* UfListeDetailUITests.swift */,
+			);
+			path = EcoTPUITests;
+			sourceTree = "<group>";
+		};
+		287380EC5F5623075DF4071A /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				17B33E4B4A1F0DC96A8B4379 /* Components.swift */,
+				E92AD6772F39CD764511EDE4 /* TaskDetailView.swift */,
+				13F8C51F368A9C50E58EE8A5 /* TaskListView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		2EE6F5F73D9EB39E860D1DD4 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				3DDA81A31A708DF372794465 /* Analytics.swift */,
+				272D0872436A85047F9CABFB /* APIClient.swift */,
+				E142800D04EB5D52BAF2F08F /* Models.swift */,
+				71F3D841DC1876586AD764F7 /* NetworkCounter.swift */,
+			);
+			path = Network;
+			sourceTree = "<group>";
+		};
+		523EB0F3DBC77590D4E09300 = {
+			isa = PBXGroup;
+			children = (
+				7391614AA553043DE66B341C /* EcoTP */,
+				257F62AAAAA0218B9EBCCDDF /* EcoTPUITests */,
+				B385BE867215CC890B55D1A5 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7391614AA553043DE66B341C /* EcoTP */ = {
+			isa = PBXGroup;
+			children = (
+				4DB8AE1A462F8B82CF8FB37B /* EcoTPApp.swift */,
+				69FFBF71F3ADECA5D3EC94EC /* Info.plist */,
+				2EE6F5F73D9EB39E860D1DD4 /* Network */,
+				287380EC5F5623075DF4071A /* Views */,
+			);
+			path = EcoTP;
+			sourceTree = "<group>";
+		};
+		B385BE867215CC890B55D1A5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AAB872BA62A09F2E96439293 /* EcoTP.app */,
+				378F8871064CBED2E351A000 /* EcoTPUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4C63C0C551E62B71DF6574F3 /* EcoTP */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C0498991D2BAAE9E5D82714C /* Build configuration list for PBXNativeTarget "EcoTP" */;
+			buildPhases = (
+				C25E6552D990BCEC8512774B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = EcoTP;
+			packageProductDependencies = (
+			);
+			productName = EcoTP;
+			productReference = AAB872BA62A09F2E96439293 /* EcoTP.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9AF2E9EA41F3FF7D20499BB4 /* EcoTPUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1B914BB84D43680BA249B8F6 /* Build configuration list for PBXNativeTarget "EcoTPUITests" */;
+			buildPhases = (
+				3E3FE6F738AF29E20E0330E7 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1E3188F87BBD543D3CAD4CC6 /* PBXTargetDependency */,
+			);
+			name = EcoTPUITests;
+			packageProductDependencies = (
+			);
+			productName = EcoTPUITests;
+			productReference = 378F8871064CBED2E351A000 /* EcoTPUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		033209009662D7EF51706E0A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					4C63C0C551E62B71DF6574F3 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					9AF2E9EA41F3FF7D20499BB4 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+						TestTargetID = 4C63C0C551E62B71DF6574F3;
+					};
+				};
+			};
+			buildConfigurationList = 0FC7907A8CE795A91A80D983 /* Build configuration list for PBXProject "EcoTP" */;
+			developmentRegion = fr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				fr,
+			);
+			mainGroup = 523EB0F3DBC77590D4E09300;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B385BE867215CC890B55D1A5 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4C63C0C551E62B71DF6574F3 /* EcoTP */,
+				9AF2E9EA41F3FF7D20499BB4 /* EcoTPUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3E3FE6F738AF29E20E0330E7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				982D80A8FA79EBACA18C9D30 /* UfListeDetailUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C25E6552D990BCEC8512774B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CDC21DD89D462285303C5DB5 /* APIClient.swift in Sources */,
+				898D7F3AE07FF018BCBAE375 /* Analytics.swift in Sources */,
+				090490CBAB6E042614A66081 /* Components.swift in Sources */,
+				92B64BDD5006641F80417828 /* EcoTPApp.swift in Sources */,
+				7E4E7DCF91D54D8366E2C77F /* Models.swift in Sources */,
+				E18A192DC3AD8DEE5C7DF4BE /* NetworkCounter.swift in Sources */,
+				22847F19F0CC0AD3DFC2F2E4 /* TaskDetailView.swift in Sources */,
+				14FE43AFFF7595BEA0E27D87 /* TaskListView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1E3188F87BBD543D3CAD4CC6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4C63C0C551E62B71DF6574F3 /* EcoTP */;
+			targetProxy = E80FAF1584DA09360C63C667 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		022367DA22C7963B7D1A56F0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		345968E69D1A72A0EFD05359 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = EcoTP/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = fr.octo.ecotp;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		69DF1FE11341651C40FA5CE8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		6B6F44AF5A2914858512B1D8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = fr.octo.ecotp.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = EcoTP;
+			};
+			name = Release;
+		};
+		78B441EAD898890462FA2F92 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = fr.octo.ecotp.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = EcoTP;
+			};
+			name = Debug;
+		};
+		A49952B55191664B1FB00B2F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = EcoTP/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = fr.octo.ecotp;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0FC7907A8CE795A91A80D983 /* Build configuration list for PBXProject "EcoTP" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				022367DA22C7963B7D1A56F0 /* Debug */,
+				69DF1FE11341651C40FA5CE8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1B914BB84D43680BA249B8F6 /* Build configuration list for PBXNativeTarget "EcoTPUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				78B441EAD898890462FA2F92 /* Debug */,
+				6B6F44AF5A2914858512B1D8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C0498991D2BAAE9E5D82714C /* Build configuration list for PBXNativeTarget "EcoTP" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A49952B55191664B1FB00B2F /* Debug */,
+				345968E69D1A72A0EFD05359 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 033209009662D7EF51706E0A /* Project object */;
+}

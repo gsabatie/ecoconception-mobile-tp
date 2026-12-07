@@ -1,0 +1,56 @@
+name: EcoTP
+options:
+  bundleIdPrefix: fr.octo
+  deploymentTarget:
+    iOS: "15.0"
+  developmentLanguage: fr
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+targets:
+  EcoTP:
+    type: application
+    platform: iOS
+    sources:
+      - EcoTP
+    info:
+      path: EcoTP/Info.plist
+      properties:
+        CFBundleDisplayName: EcoTP
+        CFBundleDevelopmentRegion: fr
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        API_BASE_URL: http://localhost:3000
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.octo.ecotp
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+  EcoTPUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - EcoTPUITests
+    dependencies:
+      - target: EcoTP
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.octo.ecotp.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: EcoTP
+schemes:
+  EcoTP:
+    build:
+      targets:
+        EcoTP: all
+        EcoTPUITests: [test]
+    test:
+      targets:
+        - EcoTPUITests

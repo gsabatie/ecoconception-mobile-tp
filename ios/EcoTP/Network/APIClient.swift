@@ -1,0 +1,73 @@
+import Foundation
+
+struct APIError: LocalizedError {
+    let statusCode: Int
+    var errorDescription: String? { "HTTP \(statusCode)" }
+}
+
+final class APIClient: Sendable {
+    let baseURL: URL
+    private let session: URLSession
+
+    init(counter: NetworkCounter) {
+        let value = Bundle.main.object(forInfoDictionaryKey: "API_BASE_URL") as? String ?? "http://localhost:3000"
+        baseURL = URL(string: value)!
+
+        let configuration = URLSessionConfiguration.default
+        // Étape 0 : aucun cache HTTP.
+        configuration.urlCache = nil
+        configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
+        session = URLSession(configuration: configuration, delegate: MetricsDelegate(counter: counter), delegateQueue: nil)
+    }
+
+    func tasks() async throws -> [TaskItem] {
+        try await get(url("tasks"))
+    }
+
+    func task(id: Int) async throws -> TaskItem {
+        try await get(url("tasks/\(id)"))
+    }
+
+    func user(id: Int) async throws -> User {
+        try await get(url("users/\(id)"))
+    }
+
+    func thumbnailURL(imageId: Int) -> URL {
+        url("images/\(imageId)")
+    }
+
+    func imageURL(imageId: Int) -> URL {
+        url("images/\(imageId)")
+    }
+
+    func data(from url: URL) async throws -> Data {
+        let (data, response) = try await session.data(from: url)
+        try check(response)
+        return data
+    }
+
+    func sendAnalytics(_ event: AnalyticsEvent) async throws {
+        var request = URLRequest(url: url("analytics"))
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try JSONEncoder().encode(event)
+        let (_, response) = try await session.data(for: request)
+        try check(response)
+    }
+
+    func url(_ path: String, query: [URLQueryItem] = []) -> URL {
+        var components = URLComponents(url: baseURL.appendingPathComponent(path), resolvingAgainstBaseURL: false)!
+        if !query.isEmpty { components.queryItems = query }
+        return components.url!
+    }
+
+    private func get<T: Decodable>(_ url: URL) async throws -> T {
+        try JSONDecoder().decode(T.self, from: try await data(from: url))
+    }
+
+    private func check(_ response: URLResponse) throws {
+        if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
+            throw APIError(statusCode: http.statusCode)
+        }
+    }
+}

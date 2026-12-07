@@ -1,0 +1,84 @@
+name: Mesures d'éco-conception
+
+on:
+  push:
+    branches:
+      - main
+      - "step*"
+  pull_request:
+
+jobs:
+  backend:
+    name: Backend et UF HTTP
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: Démarrer le backend
+        run: |
+          npm start > /tmp/backend.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf localhost:3000/stats > /dev/null && break; sleep 2; done
+      - name: Rejouer l'UF en HTTP
+        working-directory: .
+        run: |
+          {
+            echo "## UF rejouée en HTTP (sans cache client)"
+            echo '```'
+            tools/uf_http.sh
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+  android:
+    name: Android, taille de l'APK
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew :app:assembleDebug :app:assembleRelease
+      - name: Taille des APK
+        run: |
+          {
+            echo "## Android"
+            echo "| APK | Taille |"
+            echo "|---|---:|"
+            for apk in app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/release/app-release.apk; do
+              echo "| $(basename "$apk") | $(( $(stat -c %s "$apk") / 1024 )) Ko |"
+            done
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+  ios:
+    name: iOS, taille de l'app
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version
+      - run: >
+          xcodebuild build -project EcoTP.xcodeproj -scheme EcoTP -sdk iphonesimulator
+          -configuration Release -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet
+      - name: Taille du .app
+        run: |
+          {
+            echo "## iOS"
+            echo "| Produit | Taille |"
+            echo "|---|---:|"
+            echo "| EcoTP.app (Release, simulateur) | $(du -sk build/Build/Products/Release-iphonesimulator/EcoTP.app | cut -f1) Ko |"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
