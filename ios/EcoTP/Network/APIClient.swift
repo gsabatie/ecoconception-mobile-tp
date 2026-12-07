@@ -14,9 +14,11 @@ final class APIClient: Sendable {
         baseURL = URL(string: value)!
 
         let configuration = URLSessionConfiguration.default
-        // Étape 0 : aucun cache HTTP.
-        configuration.urlCache = nil
-        configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
+        // Étape 1 : cache HTTP en mémoire, qui respecte Cache-Control.
+        // URLCache ne stocke pas une réponse plus grosse qu'environ 5 % de sa capacité :
+        // 50 Mo pour garder les images de ~1,1 Mo.
+        configuration.urlCache = URLCache(memoryCapacity: 50 * 1024 * 1024, diskCapacity: 0)
+        configuration.requestCachePolicy = .useProtocolCachePolicy
         session = URLSession(configuration: configuration, delegate: MetricsDelegate(counter: counter), delegateQueue: nil)
     }
 

@@ -8,7 +8,7 @@ export function createApp() {
   const app = express();
   const stats = createStats();
 
-  // Étape 0 : aucun ETag, aucun Cache-Control, aucune compression.
+  // Pas d'ETag (étape 4) ni de compression (étape 2).
   app.set('etag', false);
 
   app.use(stats.middleware);
@@ -25,23 +25,31 @@ export function createApp() {
 
   const notFound = (res) => res.status(404).json({ error: 'not_found' });
 
-  app.get('/tasks', (req, res) => {
+  // Étape 1 : les réponses sont réutilisables par le client pendant max-age secondes.
+  const DATA_MAX_AGE = 60;
+  const IMAGE_MAX_AGE = 86_400;
+  const cacheFor = (seconds) => (req, res, next) => {
+    res.set('Cache-Control', `max-age=${seconds}`);
+    next();
+  };
+
+  app.get('/tasks', cacheFor(DATA_MAX_AGE), (req, res) => {
     res.json(TASKS);
   });
 
-  app.get('/tasks/:id', (req, res) => {
+  app.get('/tasks/:id', cacheFor(DATA_MAX_AGE), (req, res) => {
     const task = findTask(Number(req.params.id));
     if (!task) return notFound(res);
     res.json(task);
   });
 
-  app.get('/users/:id', (req, res) => {
+  app.get('/users/:id', cacheFor(DATA_MAX_AGE), (req, res) => {
     const user = findUser(Number(req.params.id));
     if (!user) return notFound(res);
     res.json(user);
   });
 
-  app.get('/images/:id', (req, res) => {
+  app.get('/images/:id', cacheFor(IMAGE_MAX_AGE), (req, res) => {
     const image = originalImage(Number(req.params.id));
     if (!image) return notFound(res);
     res.type('jpeg').send(image);
