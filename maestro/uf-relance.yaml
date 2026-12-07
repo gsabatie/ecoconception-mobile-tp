@@ -21,6 +21,8 @@ name: UF liste puis détail (app relancée, caches conservés)
     element:
       id: "task-cell-3"
     direction: UP
+# Laisse le défilement s'arrêter : un tap pendant l'élan arrête la liste au lieu d'ouvrir la cellule.
+- waitForAnimationToEnd
 - tapOn:
     id: "task-cell-3"
 - extendedWaitUntil:
