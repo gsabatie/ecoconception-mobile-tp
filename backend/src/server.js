@@ -46,6 +46,13 @@ export function createApp() {
     res.json(TASKS);
   });
 
+  // Étape 5 : BFF. Une route taillée pour l'écran liste, qui agrège le nom de l'auteur côté serveur :
+  // l'app ne fait plus un appel /users par cellule.
+  const TASK_LIST = TASKS.map((task) => ({ ...task, authorName: findUser(task.authorId).name }));
+  app.get('/bff/task-list', revalidate, (req, res) => {
+    res.json(TASK_LIST);
+  });
+
   app.get('/tasks/:id', cacheFor(DATA_MAX_AGE), (req, res) => {
     const task = findTask(Number(req.params.id));
     if (!task) return notFound(res);

@@ -3,7 +3,7 @@ import SwiftUI
 struct TaskListView: View {
     let api: APIClient
     let analytics: Analytics
-    @State private var tasks: [TaskItem]?
+    @State private var tasks: [TaskListItem]?
     @State private var errorMessage: String?
 
     var body: some View {
@@ -13,7 +13,7 @@ struct TaskListView: View {
         }
         .navigationTitle("Tâches")
         .navigationBarTitleDisplayMode(.inline)
-        // Étape 0 : la liste complète est rechargée à chaque affichage de l'écran.
+        // La liste est rechargée à chaque affichage de l'écran (revalidée par ETag depuis l'étape 4).
         .onAppear {
             Task { await load() }
         }
@@ -41,17 +41,17 @@ struct TaskListView: View {
     private func load() async {
         analytics.screenView("list")
         do {
-            tasks = try await api.tasks()
+            tasks = try await api.taskList()
         } catch {
             errorMessage = error.localizedDescription
         }
     }
 }
 
+/// Étape 5 : le nom de l'auteur arrive avec la liste, plus d'appel /users par cellule.
 private struct TaskRow: View {
     let api: APIClient
-    let task: TaskItem
-    @State private var author: String?
+    let task: TaskListItem
 
     var body: some View {
         HStack(spacing: 12) {
@@ -60,15 +60,11 @@ private struct TaskRow: View {
                 .clipShape(RoundedRectangle(cornerRadius: 8))
             VStack(alignment: .leading, spacing: 4) {
                 Text(task.title).font(.headline).lineLimit(2)
-                Text("\(statusLabel(task.status)) · \(author ?? "…")")
+                Text("\(statusLabel(task.status)) · \(task.authorName)")
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
         }
         .padding(.vertical, 4)
-        // Étape 0 : un appel /users par cellule affichée (N+1).
-        .task(id: task.authorId) {
-            author = try? await api.user(id: task.authorId).name
-        }
     }
 }

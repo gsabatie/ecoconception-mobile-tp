@@ -35,20 +35,20 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import fr.octo.ecotp.data.AppGraph
-import fr.octo.ecotp.data.Task
+import fr.octo.ecotp.data.TaskListItem
 import fr.octo.ecotp.data.statusLabel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ListScreen(graph: AppGraph, onTaskClick: (Int) -> Unit) {
-    var tasks by remember { mutableStateOf<List<Task>?>(null) }
+    var tasks by remember { mutableStateOf<List<TaskListItem>?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
 
-    // Étape 0 : la liste complète est rechargée à chaque affichage de l'écran.
+    // La liste est rechargée à chaque affichage de l'écran (revalidée par ETag depuis l'étape 4).
     LaunchedEffect(Unit) {
         graph.analytics.screenView("list")
         try {
-            tasks = graph.api.tasks()
+            tasks = graph.api.taskList()
         } catch (e: Exception) {
             error = e.message ?: e.toString()
         }
@@ -75,12 +75,8 @@ fun ListScreen(graph: AppGraph, onTaskClick: (Int) -> Unit) {
 }
 
 @Composable
-private fun TaskRow(graph: AppGraph, task: Task, onClick: () -> Unit) {
-    // Étape 0 : un appel /users par cellule affichée (N+1).
-    var author by remember(task.authorId) { mutableStateOf<String?>(null) }
-    LaunchedEffect(task.authorId) {
-        author = runCatching { graph.api.user(task.authorId).name }.getOrNull()
-    }
+private fun TaskRow(graph: AppGraph, task: TaskListItem, onClick: () -> Unit) {
+    // Étape 5 : le nom de l'auteur arrive avec la liste, plus d'appel /users par cellule.
     Row(
         Modifier
             .fillMaxWidth()
@@ -99,7 +95,7 @@ private fun TaskRow(graph: AppGraph, task: Task, onClick: () -> Unit) {
         Column(Modifier.weight(1f)) {
             Text(task.title, style = MaterialTheme.typography.titleMedium, maxLines = 2)
             Text(
-                "${statusLabel(task.status)} · ${author ?: "…"}",
+                "${statusLabel(task.status)} · ${task.authorName}",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

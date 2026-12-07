@@ -12,14 +12,14 @@ VISIBLE=10
 # Étape 2 : le client annonce gzip/br comme le font OkHttp et URLSession.
 CURL_OPTS=(-s -o /dev/null --compressed)
 
-author_of() { echo $(( ($1 * 5) % 12 + 1 )); }
 image_of() { echo $(( ($1 - 1) % 30 + 1 )); }
 
 get() { curl "${CURL_OPTS[@]}" "$API$1"; }
 event() { curl "${CURL_OPTS[@]}" -X POST -H 'Content-Type: application/json' -d "{\"event\":\"screen_view\",\"screen\":\"$1\"}" "$API/analytics"; }
 
 # Étape 4 : la liste est revalidée avec son ETag (If-None-Match), comme le font les caches HTTP des apps.
-LIST_PATH=/tasks
+# Étape 5 : la liste vient du BFF, nom de l'auteur inclus (plus d'appel /users).
+LIST_PATH=/bff/task-list
 LIST_ETAG=""
 get_list() {
   if [[ -z $LIST_ETAG ]]; then
@@ -33,7 +33,6 @@ show_list() {
   event list
   get_list
   for id in $(seq 1 "$VISIBLE"); do
-    get "/users/$(author_of "$id")"
     get "/images/$(image_of "$id")"
   done
 }

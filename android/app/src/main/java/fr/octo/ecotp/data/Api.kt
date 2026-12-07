@@ -11,11 +11,10 @@ import io.ktor.http.contentType
 
 class Api(private val client: HttpClient, private val baseUrl: String = BuildConfig.API_BASE_URL) {
 
-    suspend fun tasks(): List<Task> = client.get("$baseUrl/tasks").body()
+    // Étape 5 : une seule route pour l'écran liste, nom de l'auteur inclus.
+    suspend fun taskList(): List<TaskListItem> = client.get("$baseUrl/bff/task-list").body()
 
     suspend fun task(id: Int): Task = client.get("$baseUrl/tasks/$id").body()
-
-    suspend fun user(id: Int): User = client.get("$baseUrl/users/$id").body()
 
     suspend fun sendAnalytics(event: AnalyticsEvent) {
         client.post("$baseUrl/analytics") {

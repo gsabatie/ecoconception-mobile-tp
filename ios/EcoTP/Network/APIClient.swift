@@ -28,16 +28,13 @@ final class APIClient: Sendable {
         session = URLSession(configuration: configuration, delegate: MetricsDelegate(counter: counter), delegateQueue: nil)
     }
 
-    func tasks() async throws -> [TaskItem] {
-        try await get(url("tasks"))
+    /// Étape 5 : une seule route pour l'écran liste, nom de l'auteur inclus.
+    func taskList() async throws -> [TaskListItem] {
+        try await get(url("bff/task-list"))
     }
 
     func task(id: Int) async throws -> TaskItem {
         try await get(url("tasks/\(id)"))
-    }
-
-    func user(id: Int) async throws -> User {
-        try await get(url("users/\(id)"))
     }
 
     func thumbnailURL(imageId: Int) -> URL {

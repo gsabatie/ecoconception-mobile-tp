@@ -13,11 +13,17 @@ data class Task(
     val createdAt: String,
 )
 
+/** Étape 5 : élément de liste renvoyé par le BFF, avec le nom de l'auteur. */
 @Serializable
-data class User(
+data class TaskListItem(
     val id: Int,
-    val name: String,
-    val avatarColor: String,
+    val title: String,
+    val status: String,
+    val authorId: Int,
+    val authorName: String,
+    val description: String,
+    val imageId: Int,
+    val createdAt: String,
 )
 
 @Serializable
