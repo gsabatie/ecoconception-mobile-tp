@@ -28,9 +28,11 @@ Dans l'app : après le retour sur la liste, la valeur `Cache` du bandeau augment
 
 ## Mesure attendue
 
-| Plateforme | Requêtes | Ko envoyés | Étape 0 |
-|---|---:|---:|---:|
-| Android | 34 | 20 129 | 66 · 36 796 |
-| iOS | 30 | 15 513 | 59 · 32 182 |
+Médianes de `docs/mesures.md` (émulateur Pixel 8 API 36, simulateur iPhone 17 iOS 27.0, 7 décembre 2026).
 
-Au retour sur la liste, `GET /tasks` et les `GET /users/:id` ne repartent plus et les vignettes viennent du cache : − 45 % sur Android, − 52 % sur iOS. Il reste les vignettes pleine taille, chargées une fois chacune.
+| Plateforme | Requêtes | Ko envoyés | Étape précédente |
+|---|---:|---:|---:|
+| Android | 38 | 24 750 | 64 · 34 485 |
+| iOS | 29 | 14 359 | 57 · 31 026 |
+
+Au retour sur la liste, `GET /tasks` et les `GET /users/:id` ne repartent plus et les vignettes viennent du cache : − 28 % d'octets sur Android, − 54 % sur iOS. Il reste les vignettes pleine taille, chargées une fois chacune.
