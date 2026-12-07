@@ -1,3 +1,4 @@
+import compression from 'compression';
 import express from 'express';
 import { pathToFileURL } from 'node:url';
 import { TASKS, findTask, findUser } from './data.js';
@@ -8,10 +9,13 @@ export function createApp() {
   const app = express();
   const stats = createStats();
 
-  // Pas d'ETag (étape 4) ni de compression (étape 2).
+  // Pas d'ETag (étape 4).
   app.set('etag', false);
 
+  // Le compteur passe avant la compression : il voit les octets compressés.
   app.use(stats.middleware);
+  // Étape 2 : gzip ou Brotli selon l'en-tête Accept-Encoding du client (JSON, pas les JPEG).
+  app.use(compression());
   app.use(express.json());
 
   app.use((req, res, next) => {

@@ -9,8 +9,8 @@ set -euo pipefail
 API=${API:-http://localhost:3000}
 # Cellules affichées pendant l'UF (défilement jusqu'à la 10e tâche).
 VISIBLE=10
-# Étape 2+ : le client annonce gzip/br comme le font OkHttp et URLSession.
-CURL_OPTS=(-s -o /dev/null)
+# Étape 2 : le client annonce gzip/br comme le font OkHttp et URLSession.
+CURL_OPTS=(-s -o /dev/null --compressed)
 
 author_of() { echo $(( ($1 * 5) % 12 + 1 )); }
 image_of() { echo $(( ($1 - 1) % 30 + 1 )); }
