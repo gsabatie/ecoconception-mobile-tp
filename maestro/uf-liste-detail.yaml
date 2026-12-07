@@ -26,6 +26,8 @@ name: UF liste puis détail
     visible:
       id: "task-detail"
     timeout: 30000
+# Fin de la transition vers le détail, sinon le retour peut l'interrompre avant que la liste ne se recharge.
+- waitForAnimationToEnd
 # Retour à la liste : touche retour sur Android, bouton de la barre de navigation sur iOS.
 - runFlow:
     when:
