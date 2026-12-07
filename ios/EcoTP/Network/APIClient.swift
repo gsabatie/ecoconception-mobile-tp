@@ -29,8 +29,12 @@ final class APIClient: Sendable {
     }
 
     /// Étape 5 : une seule route pour l'écran liste, nom de l'auteur inclus.
-    func taskList() async throws -> [TaskListItem] {
-        try await get(url("bff/task-list"))
+    /// Étape 7 : par pages de 20.
+    func taskList(page: Int, size: Int = 20) async throws -> TaskPage {
+        try await get(url("bff/task-list", query: [
+            URLQueryItem(name: "page", value: String(page)),
+            URLQueryItem(name: "size", value: String(size)),
+        ]))
     }
 
     func task(id: Int) async throws -> TaskItem {

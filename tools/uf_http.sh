@@ -19,7 +19,8 @@ event() { curl "${CURL_OPTS[@]}" -X POST -H 'Content-Type: application/json' -d 
 
 # Étape 4 : la liste est revalidée avec son ETag (If-None-Match), comme le font les caches HTTP des apps.
 # Étape 5 : la liste vient du BFF, nom de l'auteur inclus (plus d'appel /users).
-LIST_PATH=/bff/task-list
+# Étape 7 : seulement la première page.
+LIST_PATH='/bff/task-list?page=1&size=20'
 LIST_ETAG=""
 get_list() {
   if [[ -z $LIST_ETAG ]]; then

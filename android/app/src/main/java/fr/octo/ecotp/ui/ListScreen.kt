@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -42,13 +42,17 @@ import fr.octo.ecotp.data.statusLabel
 @Composable
 fun ListScreen(graph: AppGraph, onTaskClick: (Int) -> Unit) {
     var tasks by remember { mutableStateOf<List<TaskListItem>?>(null) }
+    var nextPage by remember { mutableStateOf<Int?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
 
     // La liste est rechargée à chaque affichage de l'écran (revalidée par ETag depuis l'étape 4).
+    // Étape 7 : seulement la première page.
     LaunchedEffect(Unit) {
         graph.analytics.screenView("list")
         try {
-            tasks = graph.api.taskList()
+            val page = graph.api.taskList(page = 1)
+            tasks = page.items
+            nextPage = page.nextPage
         } catch (e: Exception) {
             error = e.message ?: e.toString()
         }
@@ -64,9 +68,19 @@ fun ListScreen(graph: AppGraph, onTaskClick: (Int) -> Unit) {
                     CircularProgressIndicator()
                 }
                 else -> LazyColumn(Modifier.fillMaxSize().testTag("task-list")) {
-                    items(loaded, key = { it.id }) { task ->
+                    itemsIndexed(loaded, key = { _, task -> task.id }) { index, task ->
                         TaskRow(graph, task, onClick = { onTaskClick(task.id) })
                         HorizontalDivider()
+                        // Étape 7 : la page suivante n'est chargée que quand la dernière cellule est affichée.
+                        val next = nextPage
+                        if (index == loaded.lastIndex && next != null) {
+                            LaunchedEffect(next) {
+                                runCatching { graph.api.taskList(page = next) }.onSuccess { page ->
+                                    tasks = (tasks ?: emptyList()) + page.items
+                                    nextPage = page.nextPage
+                                }
+                            }
+                        }
                     }
                 }
             }

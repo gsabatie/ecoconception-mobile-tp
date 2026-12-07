@@ -4,6 +4,8 @@ struct TaskListView: View {
     let api: APIClient
     let analytics: Analytics
     @State private var tasks: [TaskListItem]?
+    @State private var nextPage: Int?
+    @State private var loadingPage: Int?
     @State private var errorMessage: String?
 
     var body: some View {
@@ -30,6 +32,12 @@ struct TaskListView: View {
                     TaskRow(api: api, task: task)
                 }
                 .accessibilityIdentifier("task-cell-\(task.id)")
+                // Étape 7 : la page suivante n'est chargée que quand la dernière cellule apparaît.
+                .onAppear {
+                    if task.id == tasks.last?.id, let nextPage {
+                        Task { await loadMore(page: nextPage) }
+                    }
+                }
             }
             .listStyle(.plain)
             .accessibilityIdentifier("task-list")
@@ -38,12 +46,25 @@ struct TaskListView: View {
         }
     }
 
+    /// Étape 7 : seulement la première page.
     private func load() async {
         analytics.screenView("list")
         do {
-            tasks = try await api.taskList()
+            let page = try await api.taskList(page: 1)
+            tasks = page.items
+            nextPage = page.nextPage
         } catch {
             errorMessage = error.localizedDescription
+        }
+    }
+
+    private func loadMore(page: Int) async {
+        guard loadingPage != page else { return }
+        loadingPage = page
+        defer { loadingPage = nil }
+        if let result = try? await api.taskList(page: page) {
+            tasks = (tasks ?? []) + result.items
+            nextPage = result.nextPage
         }
     }
 }

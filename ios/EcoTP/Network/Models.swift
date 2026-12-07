@@ -19,6 +19,12 @@ struct TaskListItem: Codable, Identifiable, Sendable {
     let imageId: Int
 }
 
+/// Étape 7 : une page de la liste ; nextPage vaut nil sur la dernière.
+struct TaskPage: Codable, Sendable {
+    let items: [TaskListItem]
+    let nextPage: Int?
+}
+
 struct AnalyticsEvent: Codable, Sendable {
     let event: String
     let screen: String

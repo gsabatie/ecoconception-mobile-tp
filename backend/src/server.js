@@ -56,8 +56,20 @@ export function createApp() {
     authorName: findUser(authorId).name,
     imageId,
   }));
+  // Étape 7 : pagination. ?page= (à partir de 1) et ?size= (20 par défaut, 100 au plus) ;
+  // nextPage vaut null sur la dernière page.
+  const positiveInt = (value, fallback) => {
+    const n = Number.parseInt(value, 10);
+    return Number.isInteger(n) && n > 0 ? n : fallback;
+  };
   app.get('/bff/task-list', revalidate, (req, res) => {
-    res.json(TASK_LIST);
+    const page = positiveInt(req.query.page, 1);
+    const size = Math.min(positiveInt(req.query.size, 20), 100);
+    const start = (page - 1) * size;
+    res.json({
+      items: TASK_LIST.slice(start, start + size),
+      nextPage: start + size < TASK_LIST.length ? page + 1 : null,
+    });
   });
 
   app.get('/tasks/:id', cacheFor(DATA_MAX_AGE), (req, res) => {

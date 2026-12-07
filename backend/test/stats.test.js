@@ -79,3 +79,15 @@ test('un id inconnu renvoie une 404 JSON', async () => {
   assert.equal(response.status, 404);
   assert.deepEqual(JSON.parse(response.body), { error: 'not_found' });
 });
+
+test('la liste paginée s\'arrête sur la dernière page', async () => {
+  const first = JSON.parse((await call('GET', '/bff/task-list')).body);
+  assert.equal(first.items.length, 20);
+  assert.equal(first.items[0].id, 1);
+  assert.equal(first.nextPage, 2);
+  const last = JSON.parse((await call('GET', '/bff/task-list?page=6&size=20')).body);
+  assert.equal(last.items.at(-1).id, 120);
+  assert.equal(last.nextPage, null);
+  const beyond = JSON.parse((await call('GET', '/bff/task-list?page=7')).body);
+  assert.deepEqual(beyond, { items: [], nextPage: null });
+});

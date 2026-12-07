@@ -23,6 +23,13 @@ data class TaskListItem(
     val imageId: Int,
 )
 
+/** Étape 7 : une page de la liste ; nextPage vaut null sur la dernière. */
+@Serializable
+data class TaskPage(
+    val items: List<TaskListItem>,
+    val nextPage: Int?,
+)
+
 @Serializable
 data class AnalyticsEvent(
     val event: String,
