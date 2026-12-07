@@ -9,8 +9,8 @@ export function createApp() {
   const app = express();
   const stats = createStats();
 
-  // Pas d'ETag (étape 4).
-  app.set('etag', false);
+  // Étape 4 : ETag fort calculé sur le corps ; Express répond 304 si If-None-Match correspond.
+  app.set('etag', 'strong');
 
   // Le compteur passe avant la compression : il voit les octets compressés.
   app.use(stats.middleware);
@@ -36,8 +36,13 @@ export function createApp() {
     res.set('Cache-Control', `max-age=${seconds}`);
     next();
   };
+  // Étape 4 : la liste change souvent. Le client la garde mais doit la revalider (ETag) à chaque usage.
+  const revalidate = (req, res, next) => {
+    res.set('Cache-Control', 'no-cache');
+    next();
+  };
 
-  app.get('/tasks', cacheFor(DATA_MAX_AGE), (req, res) => {
+  app.get('/tasks', revalidate, (req, res) => {
     res.json(TASKS);
   });
 

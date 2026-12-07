@@ -18,9 +18,20 @@ image_of() { echo $(( ($1 - 1) % 30 + 1 )); }
 get() { curl "${CURL_OPTS[@]}" "$API$1"; }
 event() { curl "${CURL_OPTS[@]}" -X POST -H 'Content-Type: application/json' -d "{\"event\":\"screen_view\",\"screen\":\"$1\"}" "$API/analytics"; }
 
+# Étape 4 : la liste est revalidée avec son ETag (If-None-Match), comme le font les caches HTTP des apps.
+LIST_PATH=/tasks
+LIST_ETAG=""
+get_list() {
+  if [[ -z $LIST_ETAG ]]; then
+    LIST_ETAG=$(curl -s --compressed -o /dev/null -D - "$API$LIST_PATH" | awk -F': ' 'tolower($1) == "etag" { print $2 }' | tr -d '\r')
+  else
+    curl "${CURL_OPTS[@]}" -H "If-None-Match: $LIST_ETAG" "$API$LIST_PATH"
+  fi
+}
+
 show_list() {
   event list
-  get /tasks
+  get_list
   for id in $(seq 1 "$VISIBLE"); do
     get "/users/$(author_of "$id")"
     get "/images/$(image_of "$id")"

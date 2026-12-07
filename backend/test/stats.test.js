@@ -54,6 +54,19 @@ test('avec gzip, le compteur voit les octets compressés', async () => {
   assert.ok(after.bytesSent < decompressed, `${after.bytesSent} >= ${decompressed}`);
 });
 
+test('une revalidation avec le bon ETag renvoie 304 et est comptée comme telle', async () => {
+  const first = await call('GET', '/tasks');
+  assert.equal(first.headers['cache-control'], 'no-cache');
+  assert.ok(first.headers.etag);
+  await call('POST', '/stats/reset');
+  const second = await call('GET', '/tasks', { 'If-None-Match': first.headers.etag });
+  assert.equal(second.status, 304);
+  assert.equal(second.body.length, 0);
+  const route = (await stats()).byRoute['GET /tasks'];
+  assert.equal(route.notModified, 1);
+  assert.ok(route.bytesSent < 1024, `${route.bytesSent} octets pour une 304`);
+});
+
 test('les routes /stats ne sont pas comptées', async () => {
   await call('POST', '/stats/reset');
   await stats();
