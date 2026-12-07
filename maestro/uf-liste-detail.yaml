@@ -14,6 +14,8 @@ name: UF liste puis détail
     element:
       id: "task-cell-10"
     direction: DOWN
+    # Défilement lent : sans élan, le nombre de cellules affichées (et donc mesurées) est stable.
+    speed: 20
 - scrollUntilVisible:
     element:
       id: "task-cell-3"
