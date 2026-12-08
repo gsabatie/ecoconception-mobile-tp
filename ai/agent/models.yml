@@ -1,0 +1,18 @@
+# Profil omp « ecotp-agent » : démo 4 / benchmark du TP Éco-conception mobile.
+# Qwen3 servi par Ollama en local, via l'API Chat Completions (les appels d'outils y sont fiables).
+providers:
+  ollama-local:
+    baseUrl: http://127.0.0.1:11434/v1
+    api: openai-completions
+    auth: none
+    models:
+      - id: qwen3-8b-32k
+        name: Qwen3 8B (Ollama, contexte 32k)
+        reasoning: false
+        input: [text]
+        contextWindow: 32768
+        maxTokens: 4096
+        # Désactive le raisonnement de Qwen3 (API OpenAI d'Ollama) : moins de tokens par action.
+        compat:
+          extraBody:
+            reasoning_effort: none
