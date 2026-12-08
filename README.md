@@ -73,7 +73,7 @@ Les mesures de référence de chaque étape sont dans [`docs/mesures.md`](docs/m
 
 ## Autres dossiers
 
-- `ai/` : démos d'IA locale avec Ollama (prompts, `run_demo.sh`, sorties de référence)
+- `ai/` : démos d'IA locale avec Ollama (prompts, `run_demo.sh`, sorties de référence) et agent qui rejoue l'UF via MCP (`run_agent_uf.sh` : omp + mobile-mcp + `qwen3:8b`, configuration dans `ai/agent/`)
 - `benchmark/uf-tools.md` : trois façons de rejouer une UF comparées (Maestro, tests natifs, agent IA piloté par MCP)
 
 ## Licence
