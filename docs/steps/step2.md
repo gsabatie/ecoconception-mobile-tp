@@ -26,4 +26,9 @@ tools/measure.sh android   # ou ios
 
 ## Mesure attendue
 
-{{MESURES}}
+| Plateforme | Requêtes | Ko envoyés | Étape 1 |
+|---|---:|---:|---:|
+| Android | 2 | 109,7 | 2 · 502,9 |
+| iOS | 2 | 109,7 | 2 · 502,9 |
+
+`GET /tasks` passe de 499 Ko à 108 Ko et `GET /tasks/:id` de 4,4 Ko à 1,6 Ko : − 78 % sur l'UF, − 89 % depuis l'étape 0. Mais le cache est en mémoire : si l'app est tuée puis relancée, la liste repart du réseau (110 Ko sur iOS, 218 Ko sur Android, qui la charge deux fois). C'est l'objet de l'étape 3.

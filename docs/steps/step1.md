@@ -27,4 +27,9 @@ Dans l'app : au retour sur la liste, la valeur `Cache` du bandeau passe à 1.
 
 ## Mesure attendue
 
-{{MESURES}}
+| Plateforme | Requêtes | Ko envoyés | Étape 0 |
+|---|---:|---:|---:|
+| Android | 2 | 502,9 | 3 · 1 001,3 |
+| iOS | 2 | 502,9 | 3 · 1 001,3 |
+
+Le retour sur la liste est servi par le cache : − 50 %. Il reste un seul chargement de la liste, en clair (499 Ko) : c'est l'objet de l'étape 2.
