@@ -1,7 +1,6 @@
 import express from 'express';
 import { pathToFileURL } from 'node:url';
-import { TASKS, findTask, findUser } from './data.js';
-import { ensureImages, originalImage } from './images.js';
+import { TASKS, findTask } from './data.js';
 import { createStats } from './stats.js';
 
 export function createApp() {
@@ -12,7 +11,6 @@ export function createApp() {
   app.set('etag', false);
 
   app.use(stats.middleware);
-  app.use(express.json());
 
   app.use((req, res, next) => {
     res.on('finish', () => {
@@ -35,22 +33,6 @@ export function createApp() {
     res.json(task);
   });
 
-  app.get('/users/:id', (req, res) => {
-    const user = findUser(Number(req.params.id));
-    if (!user) return notFound(res);
-    res.json(user);
-  });
-
-  app.get('/images/:id', (req, res) => {
-    const image = originalImage(Number(req.params.id));
-    if (!image) return notFound(res);
-    res.type('jpeg').send(image);
-  });
-
-  app.post('/analytics', (req, res) => {
-    res.status(204).end();
-  });
-
   app.get('/stats', (req, res) => {
     res.json(stats.snapshot());
   });
@@ -67,7 +49,6 @@ export function createApp() {
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const port = Number(process.env.PORT ?? 3000);
-  await ensureImages();
   createApp().listen(port, '0.0.0.0', () => {
     console.log(`Backend du TP sur http://localhost:${port} (émulateur Android : http://10.0.2.2:${port})`);
   });

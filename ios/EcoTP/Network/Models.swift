@@ -4,21 +4,9 @@ struct TaskItem: Codable, Identifiable, Sendable {
     let id: Int
     let title: String
     let status: String
-    let authorId: Int
+    let author: String
     let description: String
-    let imageId: Int
     let createdAt: String
-}
-
-struct User: Codable, Sendable {
-    let id: Int
-    let name: String
-    let avatarColor: String
-}
-
-struct AnalyticsEvent: Codable, Sendable {
-    let event: String
-    let screen: String
 }
 
 func statusLabel(_ status: String) -> String {

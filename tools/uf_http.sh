@@ -7,40 +7,18 @@
 set -euo pipefail
 
 API=${API:-http://localhost:3000}
-# Cellules affichées pendant l'UF (défilement jusqu'à la 10e tâche).
-VISIBLE=10
-# Étape 2+ : le client annonce gzip/br comme le font OkHttp et URLSession.
 CURL_OPTS=(-s -o /dev/null)
 
-author_of() { echo $(( ($1 * 5) % 12 + 1 )); }
-image_of() { echo $(( ($1 - 1) % 30 + 1 )); }
-
 get() { curl "${CURL_OPTS[@]}" "$API$1"; }
-event() { curl "${CURL_OPTS[@]}" -X POST -H 'Content-Type: application/json' -d "{\"event\":\"screen_view\",\"screen\":\"$1\"}" "$API/analytics"; }
-
-show_list() {
-  event list
-  get /tasks
-  for id in $(seq 1 "$VISIBLE"); do
-    get "/users/$(author_of "$id")"
-    get "/images/$(image_of "$id")"
-  done
-}
-
-show_detail() {
-  event detail
-  get "/tasks/$1"
-  get "/images/$(image_of "$1")"
-}
 
 if ! curl -sf -X POST "$API/stats/reset" >/dev/null; then
   echo "Erreur : backend injoignable sur $API" >&2
   exit 1
 fi
 
-show_list
-show_detail 3
-show_list
+get /tasks      # liste
+get /tasks/3    # détail de la 3e tâche
+get /tasks      # retour à la liste
 
 STATS=$(curl -sf "$API/stats")
 python3 - "$STATS" <<'PY'
@@ -49,5 +27,5 @@ import json, sys
 stats = json.loads(sys.argv[1])
 print(f"UF rejouée en HTTP : {stats['requests']} appels, {stats['bytesSent'] / 1024:.1f} Ko envoyés par le serveur")
 for route, e in sorted(stats["byRoute"].items(), key=lambda kv: -kv[1]["bytesSent"]):
-    print(f"  {route:<24} {e['requests']:>4} req. {e['bytesSent'] / 1024:>10.1f} Ko")
+    print(f"  {route:<24} {e['requests']:>4} req. {e['bytesSent'] / 1024:>10.1f} Ko  ({e.get('notModified', 0)} × 304)")
 PY

@@ -1,10 +1,7 @@
 package fr.octo.ecotp.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -21,12 +18,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import coil3.compose.AsyncImage
 import fr.octo.ecotp.data.AppGraph
 import fr.octo.ecotp.data.Task
 import fr.octo.ecotp.data.statusLabel
@@ -38,7 +32,6 @@ fun DetailScreen(graph: AppGraph, taskId: Int, onBack: () -> Unit) {
     var error by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(taskId) {
-        graph.analytics.screenView("detail")
         try {
             task = graph.api.task(taskId)
         } catch (e: Exception) {
@@ -62,19 +55,11 @@ fun DetailScreen(graph: AppGraph, taskId: Int, onBack: () -> Unit) {
             when {
                 error != null -> Text("Erreur : $error", Modifier.padding(16.dp))
                 loaded != null -> Column(
-                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).testTag("task-detail"),
+                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).testTag("task-detail").padding(16.dp),
                 ) {
-                    AsyncImage(
-                        model = graph.api.imageUrl(loaded.imageId),
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxWidth().aspectRatio(1.5f).background(Color.LightGray),
-                    )
-                    Column(Modifier.padding(16.dp)) {
-                        Text(loaded.title, style = MaterialTheme.typography.titleLarge)
-                        Text(statusLabel(loaded.status), style = MaterialTheme.typography.labelLarge)
-                        Text(loaded.description, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 12.dp))
-                    }
+                    Text(loaded.title, style = MaterialTheme.typography.titleLarge)
+                    Text("${statusLabel(loaded.status)} · ${loaded.author}", style = MaterialTheme.typography.labelLarge)
+                    Text(loaded.description, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 12.dp))
                 }
             }
         }

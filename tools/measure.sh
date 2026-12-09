@@ -37,7 +37,7 @@ if ! curl -sf -X POST "$API/stats/reset" >/dev/null; then
 fi
 
 "$MAESTRO" --device "$DEVICE" test -e APP_ID="$APP_ID" "$ROOT/maestro/uf-liste-detail.yaml" >&2
-# Laisse partir les requêtes encore en vol (analytics, images).
+# Laisse se terminer les requêtes encore en vol.
 sleep 3
 
 STATS=$(curl -sf "$API/stats")

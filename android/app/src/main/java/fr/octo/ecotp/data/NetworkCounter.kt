@@ -11,7 +11,7 @@ import okhttp3.Response
 
 /**
  * Compteur affiché dans le bandeau de l'app.
- * - appRequests (X) : requêtes demandées par le code de l'app (Ktor + Coil), cache compris.
+ * - appRequests (X) : requêtes demandées par le code de l'app (Ktor), cache compris.
  * - networkRequests (Y) : réponses réellement reçues du réseau (OkHttp).
  * - bytesReceived (Z) : octets reçus sur le réseau (en-têtes + corps, avant décompression).
  */

@@ -4,6 +4,7 @@
 
 # Backend
 backend/node_modules/
+# Images générées par les branches bonus/*
 backend/images/
 
 # Android

@@ -1,8 +1,8 @@
 # TP · Éco-concevoir des applications mobiles
 
-TP de la formation OCTO Academy « Éco-concevoir des applications mobiles ». Une app de gestion de tâches, écrite en **Android (Jetpack Compose)** et en **iOS (SwiftUI)**, et son backend Node.js. L'app de départ est volontairement naïve. Chaque étape applique un levier d'éco-conception et se mesure sur la même unité fonctionnelle (UF).
+TP de la formation OCTO Academy « Éco-concevoir des applications mobiles » : le dojo « Focus BFF » de 30 minutes. On part d'un projet mobile avec un appel API simple, écrit en **Android (Jetpack Compose)** et en **iOS (SwiftUI)**, et de son backend Node.js. On mesure, on applique trois leviers (cache HTTP, compression, configuration du client), on remesure.
 
-Inspiré du livecoding numresp d'adgeg (https://github.com/adgeg/numresp). Le code d'origine est conservé dans les branches `legacy/*`.
+Repris du livecoding numresp d'adgeg (https://github.com/adgeg/numresp), dont il garde les étapes. Le code d'origine est conservé dans les branches `legacy/*`.
 
 ## L'UF mesurée
 
@@ -26,7 +26,7 @@ Chacun choisit sa plateforme : tout le TP se fait sur Android **ou** sur iOS.
 ## Lancer le TP
 
 ```bash
-# Backend (génère 30 images de ~1 Mo au premier démarrage)
+# Backend
 cd backend && npm install && npm start
 
 # Android : ouvrir android/ dans Android Studio, ou
@@ -52,29 +52,25 @@ La CI (`.github/workflows/measure.yml`) compile les deux apps, publie la taille 
 
 ## Les étapes
 
-Chaque étape est une branche, construite sur la précédente, avec sa consigne dans `docs/steps/`. La PR de chaque étape montre la solution sur le backend, Android et iOS.
+Chaque étape est une branche, construite sur la précédente, avec sa consigne dans `docs/steps/`. La PR de chaque étape montre la solution sur le backend, Android et iOS. Un participant en retard repart de la branche de l'étape.
 
-| Branche | Levier |
-|---|---|
-| `step0-depart` (= `main`) | App naïve : pas de cache, pas de compression, N+1, images pleine taille, analytics immédiats |
-| `step1-cache-http` | Cache HTTP (`Cache-Control: max-age`) et cache mémoire côté app |
-| `step2-compression` | Compression gzip/Brotli côté serveur |
-| `step3-cache-disque` | Cache HTTP et images sur disque |
-| `step4-revalidation-304` | ETag et revalidation (`304 Not Modified`) |
-| `step5-bff-agregation` | BFF : une route par écran, fin du N+1 |
-| `step6-payload-utile` | Ne renvoyer que les champs affichés |
-| `step7-pagination` | Pagination de la liste |
-| `step8-images` | Images redimensionnées et en WebP |
-| `step9-report-analytics` | Analytics groupés, envoyés en Wi-Fi et en charge |
+| Branche | Levier | Message à retenir |
+|---|---|---|
+| `step0-depart` (= `main`) | Projet de départ : un appel API simple, sans cache ni compression | On mesure avant d'optimiser |
+| `step1-cache-http` | `Cache-Control: max-age` (20 min) côté serveur, cache mémoire côté app | Une configuration par défaut de 20 min est facile à mettre en place et efficace ; elle peut demander un pull-to-refresh |
+| `step2-compression` | Compression gzip/Brotli côté serveur | Une façon simple de réduire la taille des payloads, plutôt réglée par les ops |
+| `step3-setup-client` | ETag et `If-None-Match` (réponse `304`), cache sur disque côté app | Le client doit au moins gérer ETag et If-None-Match, avec un répertoire de cache sur disque |
 
-Parcours conseillé en 60 minutes : **1 → 2 → 5 → 6 → 8**. En bonus : 3, 4, 7, 9.
+Durée : 30 minutes. Les mesures de référence de chaque étape sont dans [`docs/mesures.md`](docs/mesures.md).
 
-Les mesures de référence de chaque étape sont dans [`docs/mesures.md`](docs/mesures.md).
+### Pour aller plus loin
+
+Les branches `bonus/step0-depart` à `bonus/step9-report-analytics` contiennent une version plus riche de l'app (images, auteurs, analytics) et neuf étapes : cache, compression, cache disque, revalidation 304, BFF, payload utile, pagination, images adaptées, analytics reportés. Elles ne font pas partie du dojo. Le diff d'une étape bonus : `https://github.com/gsabatie/ecoconception-mobile-tp/compare/bonus/step4-revalidation-304...bonus/step5-bff-agregation`.
 
 ## Autres dossiers
 
 - `ai/` : démos d'IA locale avec Ollama (prompts, `run_demo.sh`, sorties de référence) et agent qui rejoue l'UF via MCP (`run_agent_uf.sh` : omp + mobile-mcp + `qwen3:8b`, configuration dans `ai/agent/`)
-- `benchmark/uf-tools.md` : trois façons de rejouer une UF comparées (Maestro, tests natifs, agent IA piloté par MCP)
+- `benchmark/uf-tools.md` : trois façons de rejouer une UF comparées (Maestro, tests natifs, agent IA piloté par MCP), mesurées sur l'app de `bonus/step0-depart`
 
 ## Licence
 

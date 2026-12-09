@@ -1,24 +1,17 @@
 // Données du TP : générées par des fonctions pures de l'id, identiques à chaque démarrage.
 
 export const TASK_COUNT = 120;
-export const USER_COUNT = 12;
-export const IMAGE_COUNT = 30;
 
 const STATUSES = ['TO_DO', 'DOING', 'DONE'];
 
-const NAMES = [
+const AUTHORS = [
   'Alice Martin', 'Bruno Petit', 'Chloé Durand', 'David Leroy', 'Emma Moreau', 'Farid Benali',
   'Gaëlle Simon', 'Hugo Laurent', 'Inès Michel', 'Julien Garcia', 'Karima Haddad', 'Louis Roux',
 ];
 
-const COLORS = [
-  '#E57373', '#64B5F6', '#81C784', '#FFB74D', '#BA68C8', '#4DB6AC',
-  '#F06292', '#7986CB', '#AED581', '#FF8A65', '#9575CD', '#4FC3F7',
-];
-
 const VERBS = ['Préparer', 'Relire', 'Mesurer', 'Optimiser', 'Documenter', 'Tester', 'Livrer', 'Planifier'];
 const OBJECTS = [
-  'le parcours de connexion', 'la page d\'accueil', 'le cache des images', 'la synchronisation',
+  'le parcours de connexion', 'la page d\'accueil', 'le cache HTTP', 'la synchronisation',
   'les notifications', 'le tableau de bord', 'l\'export PDF', 'la recherche', 'le profil utilisateur',
   'la carte interactive', 'le module de paiement', 'les paramètres',
 ];
@@ -34,7 +27,7 @@ const LOREM = (
 const DESCRIPTION_BYTES = 4096;
 
 // Générateur pseudo-aléatoire déterministe (mulberry32).
-export function prng(seed) {
+function prng(seed) {
   let a = seed >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;
@@ -63,25 +56,14 @@ function task(id) {
     id,
     title: `${VERBS[id % VERBS.length]} ${OBJECTS[(id * 7) % OBJECTS.length]} (n° ${id})`,
     status: STATUSES[id % STATUSES.length],
-    authorId: ((id * 5) % USER_COUNT) + 1,
+    author: AUTHORS[(id * 5) % AUTHORS.length],
     description: description(id),
-    imageId: ((id - 1) % IMAGE_COUNT) + 1,
     createdAt: new Date(Date.UTC(2026, 0, 1) + id * 2 * 86_400_000).toISOString(),
   };
 }
 
 export const TASKS = Array.from({ length: TASK_COUNT }, (_, i) => task(i + 1));
 
-export const USERS = Array.from({ length: USER_COUNT }, (_, i) => ({
-  id: i + 1,
-  name: NAMES[i],
-  avatarColor: COLORS[i],
-}));
-
 export function findTask(id) {
   return TASKS.find((t) => t.id === id);
-}
-
-export function findUser(id) {
-  return USERS.find((u) => u.id === id);
 }
