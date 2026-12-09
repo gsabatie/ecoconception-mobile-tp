@@ -27,4 +27,9 @@ Un projet mobile avec un appel API simple :
 
 ## Mesure attendue
 
-{{MESURES}}
+| Plateforme | Requêtes | Ko envoyés par le serveur |
+|---|---:|---:|
+| Android | 3 | 1 001,3 |
+| iOS | 3 | 1 001,3 |
+
+Les deux `GET /tasks` font 997 Ko : la liste de 500 Ko est retéléchargée au retour du détail. Mesures du 9 décembre 2026 (émulateur Pixel 8 API 36, simulateur iPhone 17 iOS 27.0), identiques d'une exécution à l'autre.
