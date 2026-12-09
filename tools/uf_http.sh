@@ -19,7 +19,12 @@ fi
 
 get /tasks      # liste
 get /tasks/3    # détail de la 3e tâche
-get /tasks      # retour à la liste
+# Étape 3 : sans cache client, on simule une copie expirée : le retour revalide la liste avec son ETag.
+ETAG=$(curl -s --compressed -o /dev/null -D - "$API/tasks" | awk -F': ' 'tolower($1) == "etag" { print $2 }' | tr -d '\r')
+curl -sf -X POST "$API/stats/reset" >/dev/null
+get /tasks
+get /tasks/3
+curl "${CURL_OPTS[@]}" -H "If-None-Match: $ETAG" "$API/tasks"   # retour à la liste : 304
 
 STATS=$(curl -sf "$API/stats")
 python3 - "$STATS" <<'PY'
