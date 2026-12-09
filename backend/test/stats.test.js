@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { request } from 'node:http';
 import { after, before, test } from 'node:test';
 import { createApp } from '../src/server.js';
+import { gunzipSync } from 'node:zlib';
 
 process.env.NODE_ENV = 'test';
 
@@ -41,6 +42,16 @@ test('GET /tasks compte au moins les octets du corps reçu', async () => {
   assert.equal(after.requests, 1);
   assert.ok(after.bytesSent >= response.body.length, `${after.bytesSent} < ${response.body.length}`);
   assert.equal(after.byRoute['GET /tasks'].requests, 1);
+});
+
+test('avec gzip, le compteur voit les octets compressés', async () => {
+  await call('POST', '/stats/reset');
+  const response = await call('GET', '/tasks', { 'Accept-Encoding': 'gzip' });
+  assert.equal(response.headers['content-encoding'], 'gzip');
+  const decompressed = gunzipSync(response.body).length;
+  const after = await stats();
+  assert.ok(after.bytesSent >= response.body.length, `${after.bytesSent} < ${response.body.length}`);
+  assert.ok(after.bytesSent < decompressed, `${after.bytesSent} >= ${decompressed}`);
 });
 
 test('les routes /stats ne sont pas comptées', async () => {

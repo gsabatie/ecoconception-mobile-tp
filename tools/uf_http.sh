@@ -7,7 +7,8 @@
 set -euo pipefail
 
 API=${API:-http://localhost:3000}
-CURL_OPTS=(-s -o /dev/null)
+# Étape 2 : le client annonce gzip/br, comme OkHttp et URLSession.
+CURL_OPTS=(-s -o /dev/null --compressed)
 
 get() { curl "${CURL_OPTS[@]}" "$API$1"; }
 
