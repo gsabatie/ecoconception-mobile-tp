@@ -7,7 +7,7 @@ export function createApp() {
   const app = express();
   const stats = createStats();
 
-  // Étape 0 : aucun ETag, aucun Cache-Control, aucune compression.
+  // Pas d'ETag (étape 3) ni de compression (étape 2).
   app.set('etag', false);
 
   app.use(stats.middleware);
@@ -23,11 +23,17 @@ export function createApp() {
 
   const notFound = (res) => res.status(404).json({ error: 'not_found' });
 
-  app.get('/tasks', (req, res) => {
+  // Étape 1 : le client peut réutiliser ces réponses pendant 20 minutes sans rappeler le serveur.
+  const cache20min = (req, res, next) => {
+    res.set('Cache-Control', 'max-age=1200');
+    next();
+  };
+
+  app.get('/tasks', cache20min, (req, res) => {
     res.json(TASKS);
   });
 
-  app.get('/tasks/:id', (req, res) => {
+  app.get('/tasks/:id', cache20min, (req, res) => {
     const task = findTask(Number(req.params.id));
     if (!task) return notFound(res);
     res.json(task);

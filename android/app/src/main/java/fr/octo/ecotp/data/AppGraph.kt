@@ -2,6 +2,7 @@ package fr.octo.ecotp.data
 
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
+import io.ktor.client.plugins.cache.HttpCache
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
@@ -15,12 +16,13 @@ class AppGraph {
         .eventListener(CountingEventListener(counter))
         .build()
 
-    // Étape 0 : aucun cache HTTP côté client.
+    // Étape 1 : HttpCache de Ktor, en mémoire, qui respecte Cache-Control.
     private val http = HttpClient(OkHttp) {
         engine { preconfigured = okHttp }
         expectSuccess = true
         install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true }) }
         install(requestCounterPlugin(counter))
+        install(HttpCache)
     }
 
     val api = Api(http)
