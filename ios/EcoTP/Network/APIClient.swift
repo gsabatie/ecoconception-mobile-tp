@@ -15,8 +15,15 @@ final class APIClient: Sendable {
         baseURL = URL(string: value)!
 
         let configuration = URLSessionConfiguration.default
-        // Étape 1 : cache HTTP en mémoire, qui respecte Cache-Control.
-        configuration.urlCache = URLCache(memoryCapacity: 20 * 1024 * 1024, diskCapacity: 0)
+        // Étape 3 : cache HTTP en mémoire et sur disque (Caches/http_cache), qui survit au redémarrage de
+        // l'app. Quand une réponse a expiré, URLSession envoie If-None-Match et réutilise sa copie sur 304.
+        let cacheDirectory = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("http_cache")
+        configuration.urlCache = URLCache(
+            memoryCapacity: 20 * 1024 * 1024,
+            diskCapacity: 100 * 1024 * 1024,
+            directory: cacheDirectory
+        )
         configuration.requestCachePolicy = .useProtocolCachePolicy
         session = URLSession(configuration: configuration, delegate: MetricsDelegate(counter: counter), delegateQueue: nil)
     }

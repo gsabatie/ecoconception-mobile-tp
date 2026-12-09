@@ -9,6 +9,6 @@ class EcoTpApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        graph = AppGraph()
+        graph = AppGraph(this)
     }
 }

@@ -8,8 +8,8 @@ export function createApp() {
   const app = express();
   const stats = createStats();
 
-  // Pas d'ETag (étape 3).
-  app.set('etag', false);
+  // Étape 3 : ETag fort calculé sur le corps ; Express répond 304 si If-None-Match correspond.
+  app.set('etag', 'strong');
 
   // Le compteur passe avant la compression : il voit les octets réellement envoyés.
   app.use(stats.middleware);
@@ -28,8 +28,10 @@ export function createApp() {
   const notFound = (res) => res.status(404).json({ error: 'not_found' });
 
   // Étape 1 : le client peut réutiliser ces réponses pendant 20 minutes sans rappeler le serveur.
+  // Étape 3 : MAX_AGE=10 npm start raccourcit cette durée pour voir les revalidations (304) sans attendre.
+  const maxAge = Number(process.env.MAX_AGE ?? 1200);
   const cache20min = (req, res, next) => {
-    res.set('Cache-Control', 'max-age=1200');
+    res.set('Cache-Control', `max-age=${maxAge}`);
     next();
   };
 
