@@ -6,9 +6,9 @@ Repris du livecoding numresp d'adgeg (https://github.com/adgeg/numresp), dont il
 
 ## L'UF mesurée
 
-« Consulter la liste des tâches puis le détail de la troisième tâche » : ouvrir l'app, faire défiler jusqu'à la 10e tâche, ouvrir la 3e, revenir à la liste.
+« Consulter une tâche » : ouvrir l'app, faire défiler la liste jusqu'à la 10e tâche, ouvrir la 3e, revenir à la liste.
 
-Elle est automatisée par `maestro/uf-liste-detail.yaml` (même flow sur Android et iOS). On la mesure de deux façons :
+Elle est automatisée par `maestro/uf-consulter-une-tache.yaml` (même flow sur Android et iOS). On la mesure de deux façons :
 
 - **dans l'app** : le bandeau vert affiche `Requêtes app : X · Réseau : Y · Reçu : Z Ko · Cache : X−Y` (bouton « Remettre à zéro ») ;
 - **côté serveur** : `GET /stats` donne les requêtes et les octets réellement envoyés (en-têtes et corps, après compression), par route. `POST /stats/reset` remet à zéro.

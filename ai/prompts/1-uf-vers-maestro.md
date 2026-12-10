@@ -1,6 +1,6 @@
 Tu es un ingénieur QA mobile. Écris un flow Maestro (YAML) qui rejoue l'unité fonctionnelle (UF) suivante sur l'application `fr.octo.ecotp`, identique sur Android et iOS.
 
-UF : « Consulter la liste des tâches puis le détail de la troisième tâche ».
+UF : « Consulter une tâche ».
 1. Lancer l'application avec un état vierge.
 2. Attendre que la liste des tâches soit affichée.
 3. Faire défiler la liste jusqu'à la 10e tâche.

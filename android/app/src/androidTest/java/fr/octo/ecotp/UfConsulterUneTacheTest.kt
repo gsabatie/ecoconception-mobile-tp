@@ -12,16 +12,16 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** UF « Consulter la liste des tâches puis le détail de la troisième tâche », en test Compose natif. */
+/** UF « Consulter une tâche » (défiler jusqu'à la 10e tâche, ouvrir la 3e, revenir à la liste), en test Compose natif. */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(AndroidJUnit4::class)
-class UfListeDetailTest {
+class UfConsulterUneTacheTest {
 
     @get:Rule
     val rule = createAndroidComposeRule<MainActivity>()
 
     @Test
-    fun consulterLaListePuisLeDetail() {
+    fun consulterUneTache() {
         rule.waitUntilAtLeastOneExists(hasTestTag("task-list"), timeoutMillis = 30_000)
         rule.onNodeWithTag("task-list").performScrollToNode(hasTestTag("task-cell-10"))
         rule.onNodeWithTag("task-list").performScrollToNode(hasTestTag("task-cell-3"))
