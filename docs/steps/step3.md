@@ -43,4 +43,4 @@ Pour voir les `304` dans l'app sans attendre 20 minutes, redémarrez le backend 
 | iOS | app relancée | 0 | 0 |
 | iOS | app relancée, `MAX_AGE=10`, après 15 s | 3 (toutes en 304) | 0,6 |
 
-Au premier passage, rien ne change par rapport à l'étape 2. App relancée dans les 20 minutes : les réponses viennent du disque, aucune requête (à l'étape 2 : 110 à 218 Ko). Une fois les réponses périmées, le client revalide avec l'ETag : le serveur répond `304` sans corps, environ 200 octets par requête au lieu de 110 Ko.
+Au premier passage, rien ne change par rapport à l'étape 2. App relancée dans les 20 minutes : les réponses viennent du disque, aucune requête (à l'étape 2 : 110 Ko). Une fois les réponses périmées, le client revalide avec l'ETag : le serveur répond `304` sans corps, environ 200 octets par requête au lieu de 110 Ko.
