@@ -1,10 +1,10 @@
 import XCTest
 
-/// UF « Consulter la liste des tâches puis le détail de la troisième tâche », en XCUITest natif.
-final class UfListeDetailUITests: XCTestCase {
+/// UF « Consulter une tâche » (défiler jusqu'à la 10e tâche, ouvrir la 3e, revenir à la liste), en XCUITest natif.
+final class UfConsulterUneTacheUITests: XCTestCase {
 
     @MainActor
-    func testConsulterLaListePuisLeDetail() throws {
+    func testConsulterUneTache() throws {
         let app = XCUIApplication()
         app.launch()
 
