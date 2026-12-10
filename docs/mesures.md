@@ -1,6 +1,6 @@
 # Mesures de référence
 
-UF « liste puis détail » (`maestro/uf-liste-detail.yaml`), mesurée côté serveur par `tools/measure.sh` (`GET /stats` : en-têtes + corps réellement envoyés, après compression). Mesures du 9 décembre 2026 : émulateur Pixel 8 API 36 (Google APIs), simulateur iPhone 17 iOS 27.0, backend local, Mac M4 24 Go. 3 exécutions sur Android et 2 sur iOS par étape : elles donnent toutes exactement les mêmes valeurs.
+UF « Consulter une tâche » (`maestro/uf-consulter-une-tache.yaml`), mesurée côté serveur par `tools/measure.sh` (`GET /stats` : en-têtes + corps réellement envoyés, après compression). Mesures du 9 décembre 2026 : émulateur Pixel 8 API 36 (Google APIs), simulateur iPhone 17 iOS 27.0, backend local, Mac M4 24 Go. 3 exécutions sur Android et 2 sur iOS par étape : elles donnent toutes exactement les mêmes valeurs.
 
 « App relancée » = `FLOW=maestro/uf-relance.yaml tools/measure.sh …` : l'app est tuée puis relancée sans effacer ses données, juste après une première UF.
 

@@ -1,6 +1,6 @@
 Rejoue l'unité fonctionnelle (UF) suivante sur l'application `fr.octo.ecotp`, sur l'appareil `{{DEVICE}}` ({{PLATFORM}}).
 
-UF : « Consulter la liste des tâches puis le détail de la troisième tâche ».
+UF : « Consulter une tâche ».
 1. Efface les données de l'application (mcp__mobile_mcp_mobile_clear_app_data), puis lance-la (mcp__mobile_mcp_mobile_launch_app).
 2. Attends que la liste des tâches soit affichée (élément `task-list`).
 3. Fais défiler la liste vers le bas (mcp__mobile_mcp_mobile_swipe_on_screen) jusqu'à voir la tâche n° 10 (élément `task-cell-10`).

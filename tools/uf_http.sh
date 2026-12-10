@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rejoue en curl les appels HTTP de l'UF « liste puis détail » de la branche courante,
+# Rejoue en curl les appels HTTP de l'UF « Consulter une tâche » de la branche courante,
 # sans appareil ni cache client (utilisé par la CI). Affiche le nombre d'appels et les octets
 # envoyés par le serveur (lus dans /stats).
 #

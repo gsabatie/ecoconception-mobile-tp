@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Mesure de l'UF « liste puis détail » côté serveur.
+# Mesure de l'UF « Consulter une tâche » côté serveur.
 # Remet à zéro /stats, joue le flow Maestro sur la plateforme choisie, lit /stats et affiche
 # une ligne Markdown : | branche | plateforme | requêtes | Ko envoyés |
 # Le détail par route est écrit sur stderr.
@@ -36,7 +36,7 @@ if ! curl -sf -X POST "$API/stats/reset" >/dev/null; then
   exit 1
 fi
 
-"$MAESTRO" --device "$DEVICE" test -e APP_ID="$APP_ID" "$ROOT/maestro/uf-liste-detail.yaml" >&2
+"$MAESTRO" --device "$DEVICE" test -e APP_ID="$APP_ID" "$ROOT/maestro/uf-consulter-une-tache.yaml" >&2
 # Laisse se terminer les requêtes encore en vol.
 sleep 3
 
