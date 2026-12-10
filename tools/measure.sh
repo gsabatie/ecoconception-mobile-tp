@@ -4,9 +4,10 @@
 # une ligne Markdown : | branche | plateforme | requêtes | Ko envoyés |
 # Le détail par route est écrit sur stderr.
 #
-# Usage : tools/measure.sh <android|ios>
+# Usage : [FLOW=maestro/uf-relance.yaml] tools/measure.sh <android|ios>
 # Variables : API (défaut http://localhost:3000), APP_ID (défaut fr.octo.ecotp),
-#             DEVICE (défaut : premier émulateur adb ou premier simulateur iPhone démarré)
+#             DEVICE (défaut : premier émulateur adb ou premier simulateur iPhone démarré),
+#             FLOW (défaut maestro/uf-consulter-une-tache.yaml ; maestro/uf-relance.yaml garde les données de l'app)
 set -euo pipefail
 
 PLATFORM=${1:-}
@@ -18,6 +19,11 @@ fi
 API=${API:-http://localhost:3000}
 APP_ID=${APP_ID:-fr.octo.ecotp}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
+FLOW=${FLOW:-maestro/uf-consulter-une-tache.yaml}
+if [[ ! -f $ROOT/$FLOW ]]; then
+  echo "Erreur : flow Maestro introuvable : $FLOW" >&2
+  exit 2
+fi
 MAESTRO=$(command -v maestro || echo "$HOME/.maestro/bin/maestro")
 if [[ -z ${DEVICE:-} ]]; then
   if [[ $PLATFORM == android ]]; then
@@ -36,7 +42,7 @@ if ! curl -sf -X POST "$API/stats/reset" >/dev/null; then
   exit 1
 fi
 
-"$MAESTRO" --device "$DEVICE" test -e APP_ID="$APP_ID" "$ROOT/maestro/uf-consulter-une-tache.yaml" >&2
+"$MAESTRO" --device "$DEVICE" test -e APP_ID="$APP_ID" "$ROOT/$FLOW" >&2
 # Laisse se terminer les requêtes encore en vol.
 sleep 3
 
