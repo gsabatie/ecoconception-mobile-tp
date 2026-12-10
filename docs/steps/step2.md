@@ -19,10 +19,12 @@ Le serveur compresse les réponses (gzip ou Brotli) quand le client l'annonce da
 ## Mesurer
 
 ```bash
-curl -s -o /dev/null -w '%{size_download}\n' localhost:3000/tasks               # sans compression
-curl -s -o /dev/null -w '%{size_download}\n' --compressed localhost:3000/tasks  # avec
+curl -s -o /dev/null -w '%{size_download}\n' localhost:3000/tasks                               # sans compression
+curl -s -o /dev/null -w '%{size_download}\n' -H 'Accept-Encoding: gzip' localhost:3000/tasks  # avec gzip, comme les apps
 tools/measure.sh android   # ou ios
 ```
+
+`curl --compressed` annonce aussi Brotli : le serveur choisit alors `br`, qui donne ici 125 Ko, plus que gzip, car le middleware `compression` règle Brotli sur la qualité 4 par défaut.
 
 ## Mesure attendue
 
