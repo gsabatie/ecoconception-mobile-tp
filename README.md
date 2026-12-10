@@ -57,7 +57,7 @@ L'app Android appelle `http://10.0.2.2:3000` (l'hôte vu depuis l'émulateur) et
 FLOW=maestro/uf-relance.yaml tools/measure.sh android   # app relancée sans effacer ses données (étape 3 : cache disque)
 tools/measure.sh android   # ou ios : joue l'UF avec Maestro et affiche | branche | plateforme | requêtes | Ko envoyés |
 tools/uf_http.sh           # rejoue les appels HTTP de l'UF en curl, sans appareil ni cache client (utilisé par la CI)
-python3 tools/analyse_uf.py capture.har   # synthèse d'une capture Proxyman exportée en HAR
+python3 tools/analyse_uf.py capture.har   # synthèse d'une capture Proxyman exportée en HAR (ou en CSV : capture.csv, corps seuls sans en-têtes)
 ```
 
 La CI (`.github/workflows/measure.yml`) compile les deux apps, publie la taille de l'APK et du `.app`, puis rejoue l'UF en HTTP. Les résultats sont dans le résumé de chaque exécution.
@@ -76,7 +76,7 @@ Le backend tourne sur le Mac : sans réglage, Proxyman ne voit pas ces requêtes
   2. dans `ios/EcoTP/Info.plist`, `API_BASE_URL` = `http://localhost:3001`, puis réinstaller l'app ;
   3. remettre `http://localhost:3000` après l'atelier (`git checkout -- ios/EcoTP/Info.plist`).
 
-Exporter la session en HAR, puis `python3 tools/analyse_uf.py capture.har`. Proxyman écrit dans le HAR la taille **décompressée** des corps : pour les Ko réellement transférés, fiez-vous à `tools/measure.sh` (`/stats`) ou à la colonne compressée de Proxyman.
+Exporter la session en CSV (Export > CSV), puis `python3 tools/analyse_uf.py capture.csv`. Préférez le CSV au HAR : Proxyman écrit dans le HAR la taille décompressée des corps, si bien que la compression de l'étape 2 n'y apparaît pas ; le CSV donne la taille compressée. Sans les en-têtes HTTP, son total est un peu plus bas que celui de `tools/measure.sh` (216,9 Ko contre 217,7 Ko pour 3 requêtes).
 
 ## Les étapes
 
