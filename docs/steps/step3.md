@@ -15,7 +15,7 @@ Les clients HTTP des deux plateformes gèrent ETag et If-None-Match tout seuls, 
 
 | Où | Fichier | Changement |
 |---|---|---|
-| Backend | `backend/src/server.js` | `app.set('etag', 'strong')` |
+| Backend | `backend/src/server.js` | `app.set('etag', 'strong')` ; lire la durée de `max-age` dans `process.env.MAX_AGE` (1200 par défaut), pour voir les `304` sans attendre 20 minutes |
 | Android | `data/AppGraph.kt`, `EcoTpApplication.kt` | `install(HttpCache) { publicStorage(FileStorage(File(context.cacheDir, "http_cache"))) }` ; passer le `Context` à `AppGraph` |
 | iOS | `Network/APIClient.swift` | `URLCache(memoryCapacity: 20 Mo, diskCapacity: 100 Mo, directory: Caches/http_cache)` |
 
