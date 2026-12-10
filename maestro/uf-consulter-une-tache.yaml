@@ -1,8 +1,11 @@
-# UF « Consulter la liste des tâches puis le détail de la troisième tâche »
+# UF « Consulter une tâche » : ouvrir l'app, faire défiler la liste jusqu'à la 10e tâche, ouvrir la 3e, revenir à la liste.
 # Lancement (Android ou iOS, même flow) :
-#   maestro test -e APP_ID=fr.octo.ecotp maestro/uf-liste-detail.yaml
+#   maestro test -e APP_ID=fr.octo.ecotp maestro/uf-consulter-une-tache.yaml
+# Émulateur Android et simulateur iOS ouverts en même temps : Maestro prend le premier trouvé.
+# Cibler l'appareil voulu (identifiants : `adb devices`, `xcrun simctl list devices booted`) :
+#   maestro --device <identifiant> test -e APP_ID=fr.octo.ecotp maestro/uf-consulter-une-tache.yaml
 appId: ${APP_ID}
-name: UF liste puis détail
+name: Consulter une tâche
 ---
 - launchApp:
     clearState: true
@@ -10,20 +13,21 @@ name: UF liste puis détail
     visible:
       id: "task-list"
     timeout: 30000
+# Cellules ciblées par leur titre (backend/src/data.js). `text` est une expression régulière : parenthèses échappées.
 - scrollUntilVisible:
     element:
-      id: "task-cell-10"
+      text: 'Mesurer le module de paiement \(n° 10\)'
     direction: DOWN
     # Défilement lent : sans élan, le nombre de cellules affichées (et donc mesurées) est stable.
     speed: 20
 - scrollUntilVisible:
     element:
-      id: "task-cell-3"
+      text: 'Optimiser la carte interactive \(n° 3\)'
     direction: UP
 # Laisse le défilement s'arrêter : un tap pendant l'élan arrête la liste au lieu d'ouvrir la cellule.
 - waitForAnimationToEnd
 - tapOn:
-    id: "task-cell-3"
+    text: 'Optimiser la carte interactive \(n° 3\)'
 - extendedWaitUntil:
     visible:
       id: "task-detail"

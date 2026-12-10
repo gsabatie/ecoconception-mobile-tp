@@ -2,7 +2,7 @@
 
 ## Objectif
 
-Mesurer l'UF « liste puis détail » sur l'app de départ, avant toute optimisation. Cette mesure sert de référence aux trois étapes suivantes.
+Mesurer l'UF « Consulter une tâche » sur l'app de départ, avant toute optimisation. Cette mesure sert de référence aux trois étapes suivantes.
 
 ## Ce que fait l'app
 

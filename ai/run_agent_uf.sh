@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Démo 4 / benchmark : un agent IA local rejoue l'UF « liste puis détail » via MCP.
+# Démo 4 / benchmark : un agent IA local rejoue l'UF « Consulter une tâche » via MCP.
 # Hôte MCP : omp (https://github.com/can1357/oh-my-pi), serveur MCP : mobile-mcp (ai/agent/.omp/mcp.json),
 # modèle : Ollama local. Affiche | plateforme | modèle | n° | succès | durée | appels d'outils | tokens | requêtes | Ko envoyés |.
 #
