@@ -1,8 +1,8 @@
-# Même UF que uf-liste-detail.yaml, mais l'app est relancée SANS effacer ses données :
+# Même UF que uf-consulter-une-tache.yaml, mais l'app est relancée SANS effacer ses données :
 # le cache disque (étape 3) est conservé. À jouer après un premier passage.
 #   FLOW=maestro/uf-relance.yaml tools/measure.sh android
 appId: ${APP_ID}
-name: UF liste puis détail (app relancée, caches conservés)
+name: Consulter une tâche (app relancée, caches conservés)
 ---
 - launchApp:
     stopApp: true
