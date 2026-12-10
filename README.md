@@ -62,6 +62,22 @@ python3 tools/analyse_uf.py capture.har   # synthèse d'une capture Proxyman exp
 
 La CI (`.github/workflows/measure.yml`) compile les deux apps, publie la taille de l'APK et du `.app`, puis rejoue l'UF en HTTP. Les résultats sont dans le résumé de chaque exécution.
 
+## Capturer le réseau avec Proxyman
+
+Le backend tourne sur le Mac : sans réglage, Proxyman ne voit pas ces requêtes. Une seule règle par plateforme, compatible avec la version gratuite.
+
+- **Émulateur Android** (l'app appelle `10.0.2.2`, adresse que le Mac ne connaît pas) :
+  1. Proxyman → menu Certificate → Install Certificate on Android → Emulators… → Override All Emulators, attendre la fin du script dans le Terminal ;
+  2. Tools → Map Remote… : activer l'outil, puis une règle de `http://10.0.2.2:3000/*` vers `http://localhost:3000/*` (sans elle, Proxyman répond `502 Bad Gateway`) ;
+  3. relancer l'app : `GET /tasks` apparaît sous `localhost:3000`, avec `Content-Encoding` dans l'onglet Response.
+  4. Avant de fermer Proxyman, même écran Emulators… → Revert All Changes : sinon l'émulateur garde le proxy et l'app ne joint plus le backend (« Connect timeout has expired »).
+- **Simulateur iOS** (`localhost` ne passe pas par le proxy) :
+  1. Tools → Reverse Proxy… : une entrée du port local `3001` vers `localhost:3000` ;
+  2. dans `ios/EcoTP/Info.plist`, `API_BASE_URL` = `http://localhost:3001`, puis réinstaller l'app ;
+  3. remettre `http://localhost:3000` après l'atelier (`git checkout -- ios/EcoTP/Info.plist`).
+
+Exporter la session en HAR, puis `python3 tools/analyse_uf.py capture.har`. Proxyman écrit dans le HAR la taille **décompressée** des corps : pour les Ko réellement transférés, fiez-vous à `tools/measure.sh` (`/stats`) ou à la colonne compressée de Proxyman.
+
 ## Les étapes
 
 Chaque étape est une branche, construite sur la précédente. Les consignes des quatre étapes sont dans `docs/steps/` dès `step0-depart` : on part de `step0-depart` et on applique les étapes 1 à 3 sur son propre code. La PR de chaque étape montre la solution sur le backend, Android et iOS.
